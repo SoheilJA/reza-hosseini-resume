@@ -1,0 +1,25 @@
+{
+  "name": "reza-hosseini-resume",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000r\u0000e\u0000z\u0000a\u0000-\u0000h\u0000o\u0000s\u0000s\u0000e\u0000i\u0000n\u0000i\u0000-\u0000r\u0000e\u0000s\u0000u\u0000m\u0000e\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SoheilJA/reza-hosseini-resume.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SoheilJA/reza-hosseini-resume/issues"
+  },
+  "homepage": "https://github.com/SoheilJA/reza-hosseini-resume#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

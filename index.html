@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دکتر رضا حسینی — پژوهشگر میکروب‌شناسی</title>
+    <meta name="description" content="وب‌سایت شخصی دکتر رضا حسینی، پژوهشگر میکروب‌شناسی محیطی و مقاومت آنتی‌بیوتیکی">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="src/output.css">
+
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .font-lora {
+            font-family: 'Lora', serif;
+        }
+
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Subtle Hex Pattern Background */
+        .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%231a8a7a' fill-opacity='0.04'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .dark .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%233aad86' fill-opacity='0.06'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a8a7a;
+            border-radius: 3px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3aad86;
+        }
+
+        /* Smooth transition for dark mode */
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Timeline line */
+        .timeline-line {
+            position: absolute;
+            right: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #1a8a7a, #d1f0e4);
+        }
+
+        .dark .timeline-line {
+            background: linear-gradient(to bottom, #3aad86, #125a4e);
+        }
+
+        /* Timeline dot */
+        .timeline-dot {
+            position: absolute;
+            right: 9px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #1a8a7a;
+            border: 3px solid #faf9f6;
+            z-index: 1;
+        }
+
+        .dark .timeline-dot {
+            background: #3aad86;
+            border-color: #0f172a;
+        }
+
+        /* Mobile menu transition */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Active nav link */
+        .nav-link.active {
+            color: #1a8a7a;
+        }
+
+        .dark .nav-link.active {
+            color: #3aad86;
+        }
+    </style>
+</head>
+
+<body class="bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased overflow-x-hidden">
+
+    <!-- ========== NAVBAR ========== -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo / Name -->
+                <a href="#hero"
+                    class="flex items-center gap-2 text-lg font-bold text-slate-800 dark:text-slate-100 hover:text-lab-500 dark:hover:text-lab-400 transition-colors">
+                    <i data-lucide="microscope" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+                    <span class="font-inter text-sm tracking-wide">R. Hoseini</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#about"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">درباره
+                        من</a>
+                    <a href="#education"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">تحصیلات</a>
+                    <a href="#experience"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">تجربیات</a>
+                    <a href="#publications"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">مقالات</a>
+                    <a href="#skills"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">مهارت‌ها</a>
+                    <a href="#contact"
+                        class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-lg transition-colors">تماس</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkToggle" aria-label="تغییر تم روشن/تاریک"
+                        class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+
+                    <!-- Download CV -->
+                    <!-- Django: href="{% static 'files/cv.pdf' %}" -->
+                    <a href="#"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-lg transition-colors shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>رزومه PDF</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="menuToggle" aria-label="باز کردن منو"
+                        class="lg:hidden p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="menuOverlay"
+        class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+    </div>
+    <aside id="mobileMenu"
+        class="mobile-menu fixed top-0 right-0 bottom-0 z-50 w-72 bg-cream dark:bg-slate-800 shadow-2xl lg:hidden">
+        <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700">
+            <span class="font-bold text-slate-800 dark:text-slate-100">منو</span>
+            <button id="menuClose" aria-label="بستن منو"
+                class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <nav class="p-4 space-y-1">
+            <a href="#about"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">درباره
+                من</a>
+            <a href="#education"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">تحصیلات</a>
+            <a href="#experience"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">تجربیات</a>
+            <a href="#publications"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">مقالات</a>
+            <a href="#skills"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">مهارت‌ها</a>
+            <a href="#contact"
+                class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">تماس
+                با من</a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+            <!-- Django: href="{% static 'files/cv.pdf' %}" -->
+            <a href="#"
+                class="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-medium text-white bg-lab-500 hover:bg-lab-600 rounded-lg transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                دانلود رزومه PDF
+            </a>
+        </div>
+    </aside>
+
+    <main>
+        <!-- ========== HERO ========== -->
+        <section id="hero" class="relative min-h-screen flex items-center hex-pattern overflow-hidden">
+            <!-- Decorative Elements -->
+            <div
+                class="absolute top-20 left-10 w-72 h-72 bg-lab-100 dark:bg-lab-900/20 rounded-full blur-3xl opacity-50">
+            </div>
+            <div
+                class="absolute bottom-20 right-10 w-96 h-96 bg-lab-50 dark:bg-lab-900/10 rounded-full blur-3xl opacity-40">
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
+                <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+                    <!-- Text Content -->
+                    <div class="lg:col-span-3 space-y-6">
+                        <div class="reveal">
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-full">
+                                <span class="w-1.5 h-1.5 bg-lab-500 dark:bg-lab-400 rounded-full animate-pulse"></span>
+                                فعال در پژوهش
+                            </span>
+                        </div>
+                        <h1
+                            class="reveal reveal-delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                            رضا حسینی
+                        </h1>
+                        <p
+                            class="reveal reveal-delay-2 font-lora text-xl sm:text-2xl text-slate-600 dark:text-slate-300 italic font-medium">
+                            Ph.D. Candidate in Microbiology
+                        </p>
+                        <p
+                            class="reveal reveal-delay-2 text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+                            پژوهشگر در حوزه میکروب‌شناسی محیطی و مکانیسم‌های مقاومت آنتی‌بیوتیکی.
+                            علاقه‌مند به کشف راهکار‌های نوین مقابله با پاتوژن‌های نوظهور.
+                        </p>
+                        <div class="reveal reveal-delay-3 flex flex-wrap gap-3 pt-2">
+                            <!-- Django: href="{% static 'files/cv.pdf' %}" -->
+                            <a href="#"
+                                class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-xl transition-all shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 hover:shadow-xl hover:shadow-lab-500/30">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                دانلود رزومه
+                            </a>
+                            <a href="#contact"
+                                class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 hover:bg-lab-100 dark:hover:bg-lab-900/50 rounded-xl transition-all">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                تماس با من
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Profile Image -->
+                    <div class="lg:col-span-2 flex justify-center reveal reveal-delay-2">
+                        <!-- Django: src="{% static 'img/profile.jpg' %}" -->
+                        <div class="relative">
+                            <div
+                                class="w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-3xl overflow-hidden border-4 border-white dark:border-slate-700 shadow-2xl">
+                                <img src="https://picsum.photos/seed/microbio-researcher/400/400.jpg"
+                                    alt="عکس پروفایل رضا حسینی" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Decorative badge -->
+                            <div
+                                class="absolute -bottom-3 -left-3 bg-white dark:bg-slate-800 rounded-2xl shadow-lg px-4 py-2 border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="flask-conical" class="w-4 h-4 text-lab-500 dark:text-lab-400"></i>
+                                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">+۵ سال
+                                        پژوهش</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 dark:text-slate-500">
+                <span class="text-xs">اسکرول کنید</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT ========== -->
+        <section id="about" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">About</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-10">درباره من</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-10 lg:gap-16">
+                    <div class="lg:col-span-2 space-y-5 reveal reveal-delay-1">
+                        <!-- Django: {{ profile.about }} -->
+                        <p class="text-slate-600 dark:text-slate-300 leading-loose text-justify">
+                            من رضا حسینی، دانشجوی دکتری رشته میکروب‌شناسی در دانشگاه تهران هستم.
+                            تخصص و علاقه اصلی من در حوزه میکروب‌شناسی محیطی و بررسی مکانیسم‌های مقاومت
+                            آنتی‌بیوتیکی در باکتری‌های گرم‌منفی متمرکز است. در طول سال‌های پژوهشی،
+                            روی چندین پروژه ملی و بین‌المللی مرتبط با شناسایی پاتوژن‌های نوظهور و
+                            ارزیابی پروفایل مقاومت آنتی‌بیوتیکی آن‌ها کار کرده‌ام.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-loose text-justify">
+                            هدف نهایی پژوهش‌های من، کشف راهکار‌های نوین و جایگزین برای مقابله با
+                            بحران مقاومت آنتی‌بیوتیکی است. من معتقدم که درک عمیق‌تر تعاملات میکروبی
+                            در محیط‌های طبیعی و بالینی می‌تواند کلید حل این چالش جهانی باشد.
+                        </p>
+                    </div>
+
+                    <!-- Research Interests -->
+                    <div class="reveal reveal-delay-2">
+                        <h3
+                            class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="dna" class="w-4 h-4 text-lab-500 dark:text-lab-400"></i>
+                            حوزه‌های پژوهشی
+                        </h3>
+                        <!-- Django: {% for interest in profile.research_interests %} -->
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">مقاومت
+                                آنتی‌بیوتیکی</span>
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">میکروب‌شناسی
+                                محیطی</span>
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">باکتری‌شناسی
+                                بالینی</span>
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">ویروس‌شناسی</span>
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">بیوتکنولوژی
+                                میکروبی</span>
+                            <span
+                                class="px-3 py-1.5 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-lg">میکروبیوم
+                                انسانی</span>
+                        </div>
+                        <!-- Django: {% endfor %} -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EDUCATION ========== -->
+        <section id="education" class="py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Education</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">سوابق تحصیلی</h2>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative pr-10">
+                    <div class="timeline-line"></div>
+
+                    <!-- Django: {% for edu in education_list %} -->
+                    <!-- Entry 1 -->
+                    <div class="relative pb-10 reveal">
+                        <div class="timeline-dot"></div>
+                        <div
+                            class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300">
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">دکتری میکروب‌شناسی
+                                    </h3>
+                                    <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mt-1">دانشگاه تهران —
+                                        دانشکده علوم</p>
+                                </div>
+                                <span
+                                    class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
+                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                    ۱۴۰۲ — تاکنون
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                <strong>عنوان رساله:</strong> بررسی مکانیسم‌های مقاومت آنتی‌بیوتیکی در سویه‌های <em
+                                    class="font-inter not-italic">Escherichia coli</em> جدا‌شده از فاضلاب‌های بیمارستانی
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Entry 2 -->
+                    <div class="relative pb-10 reveal">
+                        <div class="timeline-dot"></div>
+                        <div
+                            class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300">
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">کارشناسی ارشد
+                                        میکروب‌شناسی پزشکی</h3>
+                                    <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mt-1">دانشگاه علوم
+                                        پزشکی تهران</p>
+                                </div>
+                                <span
+                                    class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
+                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                    ۱۳۹۸ — ۱۴۰۰
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                <strong>عنوان پایان‌نامه:</strong> ارزیابی فعالیت ضدباکتریایی عصاره‌های گیاهی بر روی
+                                باکتری‌های مقاوم به دارو
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Entry 3 -->
+                    <div class="relative pb-0 reveal">
+                        <div class="timeline-dot"></div>
+                        <div
+                            class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300">
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">کارشناسی
+                                        میکروب‌شناسی</h3>
+                                    <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mt-1">دانشگاه تهران —
+                                        دانشکده علوم</p>
+                                </div>
+                                <span
+                                    class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
+                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                    ۱۳۹۴ — ۱۳۹۸
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                معدل: ۱۸.۲۰ | فارغ‌التحصیل ممتاز
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Django: {% endfor %} -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EXPERIENCE ========== -->
+        <section id="experience" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Experience</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">تجربیات پژوهشی</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Django: {% for exp in experience_list %} -->
+                    <!-- Card 1 -->
+                    <div
+                        class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                <i data-lucide="flask-conical"
+                                    class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-100">دستیار پژوهشی</h3>
+                                <p class="text-sm text-lab-600 dark:text-lab-400 font-medium mt-1">آزمایشگاه
+                                    میکروب‌شناسی محیطی — دانشگاه تهران</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-inter mt-1">۱۴۰۱ — تاکنون</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                    جداسازی و شناسایی باکتری‌های مقاوم از نمونه‌های فاضلابی، انجام آزمایش‌های AST، و
+                                    آنالیز داده‌های بیوانفورماتیک
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="reveal reveal-delay-1 bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                <i data-lucide="test-tubes"
+                                    class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-100">همکار پژوهشی</h3>
+                                <p class="text-sm text-lab-600 dark:text-lab-400 font-medium mt-1">پروژه ملی: مقاومت
+                                    آنتی‌بیوتیکی در آب‌های سطحی</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-inter mt-1">۱۳۹۹ — ۱۴۰۱</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                    نمونه‌برداری از رودخانه‌ها، کشت و شناسایی پاتوژن‌ها، بررسی ژن‌های مقاومت با تکنیک
+                                    PCR
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                <i data-lucide="microscope"
+                                    class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-100">کارآموز بالینی</h3>
+                                <p class="text-sm text-lab-600 dark:text-lab-400 font-medium mt-1">آزمایشگاه
+                                    میکروب‌شناسی — بیمارستان شریعتی</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-inter mt-1">تابستان ۱۳۹۹</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                    کار با نمونه‌های بالینی، کشت و شناسایی، و تعیین حساسیت آنتی‌بیوتیکی (VITEK 2)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div
+                        class="reveal reveal-delay-1 bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                <i data-lucide="book-open"
+                                    class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-100">دستیار آموزشی</h3>
+                                <p class="text-sm text-lab-600 dark:text-lab-400 font-medium mt-1">دانشگاه تهران —
+                                    آزمایشگاه میکروب‌شناسی عمومی</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-inter mt-1">۱۴۰۰ — ۱۴۰۲</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                    تدریس و هدایت آزمایشگاه‌های عملی دوره کارشناسی، طراحی و ارزشیابی آزمون‌ها
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Django: {% endfor %} -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PUBLICATIONS ========== -->
+        <section id="publications" class="py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Publications</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">مقالات و انتشارات</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Django: {% for pub in publications %} -->
+                    <!-- Pub 1 -->
+                    <article
+                        class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-md transition-all duration-300">
+                        <div class="flex gap-4">
+                            <span
+                                class="flex-shrink-0 w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center text-lab-600 dark:text-lab-400 font-bold font-inter text-sm">۱</span>
+                            <div class="flex-1 min-w-0">
+                                <h3
+                                    class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-inter text-sm">
+                                    Prevalence and Characterization of Extended-Spectrum β-Lactamase-Producing
+                                    <em>Escherichia coli</em> Isolated from Hospital Wastewater in Tehran, Iran
+                                </h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                                    <span class="font-lora italic">Journal of Antimicrobial Chemotherapy</span> — ۱۴۰۲ |
+                                    <span class="font-inter text-xs">Ahmadi S., Mohammadi A., Hosseini M.</span>
+                                </p>
+                                <div class="flex gap-3 mt-3">
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="مشاهده DOI مقاله">
+                                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                                        <span class="font-inter">DOI</span>
+                                    </a>
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="دانلود PDF مقاله">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Pub 2 -->
+                    <article
+                        class="reveal reveal-delay-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-md transition-all duration-300">
+                        <div class="flex gap-4">
+                            <span
+                                class="flex-shrink-0 w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center text-lab-600 dark:text-lab-400 font-bold font-inter text-sm">۲</span>
+                            <div class="flex-1 min-w-0">
+                                <h3
+                                    class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-inter text-sm">
+                                    Assessment of Microbial Diversity and Antibiotic Resistance Genes in Urban River
+                                    Ecosystems
+                                </h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                                    <span class="font-lora italic">Microbial Ecology</span> — ۱۴۰۱ |
+                                    <span class="font-inter text-xs">Ahmadi S., Karimi E., Mohammadi A.</span>
+                                </p>
+                                <div class="flex gap-3 mt-3">
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="مشاهده DOI مقاله">
+                                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                                        <span class="font-inter">DOI</span>
+                                    </a>
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="دانلود PDF مقاله">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Pub 3 -->
+                    <article
+                        class="reveal reveal-delay-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-md transition-all duration-300">
+                        <div class="flex gap-4">
+                            <span
+                                class="flex-shrink-0 w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center text-lab-600 dark:text-lab-400 font-bold font-inter text-sm">۳</span>
+                            <div class="flex-1 min-w-0">
+                                <h3
+                                    class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-inter text-sm">
+                                    In vitro Antibacterial Activity of Selected Medicinal Plant Extracts Against
+                                    Multidrug-Resistant Clinical Isolates
+                                </h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                                    <span class="font-lora italic">Frontiers in Microbiology</span> — ۱۴۰۰ |
+                                    <span class="font-inter text-xs">Ahmadi S., Rezaei M.</span>
+                                </p>
+                                <div class="flex gap-3 mt-3">
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="مشاهده DOI مقاله">
+                                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                                        <span class="font-inter">DOI</span>
+                                    </a>
+                                    <a href="#"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors"
+                                        aria-label="دانلود PDF مقاله">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Django: {% endfor %} -->
+                </div>
+
+                <!-- View All Link -->
+                <div class="mt-8 text-center reveal">
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors">
+                        مشاهده همه مقالات در Google Scholar
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SKILLS ========== -->
+        <section id="skills" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Skills</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">مهارت‌ها و تکنیک‌ها</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Lab Techniques -->
+                    <div class="reveal">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100">تکنیک‌های آزمایشگاهی</h3>
+                        </div>
+                        <!-- Django: {% for skill in lab_skills %} -->
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg">کشت
+                                میکروبی</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">PCR
+                                / qPCR</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">Gel
+                                Electrophoresis</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg">میکروسکوپی</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">ELISA</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg">بیوفیلم</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">VITEK
+                                2</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">DNA
+                                Extraction</span>
+                        </div>
+                        <!-- Django: {% endfor %} -->
+                    </div>
+
+                    <!-- Software & Bioinformatics -->
+                    <div class="reveal reveal-delay-1">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+                                <i data-lucide="code" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100">نرم‌افزار و بیوانفورماتیک</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">SPSS</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">R
+                                / RStudio</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">GraphPad
+                                Prism</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">MEGA
+                                X</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">BLAST</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">PyMoL</span>
+                            <span
+                                class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg font-inter">EndNote</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="reveal reveal-delay-2">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+                                <i data-lucide="globe" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100">زبان‌ها</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-600 rounded-xl">
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-200">فارسی</span>
+                                <span class="text-xs text-lab-600 dark:text-lab-400 font-medium">مادری</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-600 rounded-xl">
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-200">انگلیسی</span>
+                                <span class="text-xs text-lab-600 dark:text-lab-400 font-medium font-inter">TOEFL:
+                                    105</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CERTIFICATES / AWARDS ========== -->
+        <section id="certificates" class="py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Awards</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">افتخارات و گواهینامه‌ها</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Django: {% for award in awards_list %} -->
+                    <div
+                        class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center">
+                            <i data-lucide="award" class="w-5 h-5 text-amber-500 dark:text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100">دانشجوی ممتاز</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">دانشگاه تهران — ۱۴۰۰</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="reveal reveal-delay-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center">
+                            <i data-lucide="trophy" class="w-5 h-5 text-amber-500 dark:text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100">بهترین ارائه پوستر</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">کنگره ملی میکروب‌شناسی — ۱۴۰۱</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="reveal reveal-delay-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 hover:shadow-md transition-all duration-300 flex items-start gap-4">
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-amber-500 dark:text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100">بورس پژوهشی</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">نیروی مقاومت سازندگی (ستانس) —
+                                ۱۴۰۲</p>
+                        </div>
+                    </div>
+                    <!-- Django: {% endfor %} -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50 hex-pattern">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal">
+                    <span
+                        class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Contact</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">تماس با من</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-5 gap-12">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-2 space-y-6 reveal">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات زیر با من در تماس
+                            باشید.
+                        </p>
+
+                        <div class="space-y-4">
+                            <a href="mailto:s.ahmadi@example.com"
+                                class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                    <i data-lucide="mail"
+                                        class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                                </div>
+                                <span class="text-sm font-inter">s.ahmadi@example.com</span>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group"
+                                aria-label="پروفایل ORCID">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                    <svg class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"
+                                        viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 14.372c-.04.04-.12.04-.16 0-.04-.04-.04-.12 0-.16.04-.04.12-.04.16 0 .04.04.04.12 0 .16zm-.24-.24c-.08.08-.24.08-.32 0-.08-.08-.08-.24 0-.32.08-.08.24-.08.32 0 .08.08.08.24 0 .32zm3.24 2.04c-.12.12-.36.12-.48 0l-2.16-2.16c-.12-.12-.12-.36 0-.48l2.16-2.16c.12-.12.36-.12.48 0l2.16 2.16c.12.12.12.36 0 .48l-2.16 2.16zm4.8-3.84c-.12.12-.36.12-.48 0l-1.68-1.68c-.12-.12-.12-.36 0-.48l1.68-1.68c.12-.12.36-.12.48 0l1.68 1.68c.12.12.12.36 0 .48l-1.68 1.68z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-inter">ORCID: 0000-0002-XXXX-XXXX</span>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group"
+                                aria-label="پروفایل ResearchGate">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                    <i data-lucide="book-open"
+                                        class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                                </div>
+                                <span class="text-sm font-inter">ResearchGate</span>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group"
+                                aria-label="پروفایل LinkedIn">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                                    <i data-lucide="linkedin"
+                                        class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                                </div>
+                                <span class="text-sm font-inter">LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <!-- Django: <form method="POST" action="{% url 'contact' %}"> -->
+                    <div class="lg:col-span-3 reveal reveal-delay-1">
+                        <form id="contactForm" class="space-y-5" onsubmit="return handleContactForm(event)">
+                            <!-- Django: {% csrf_token %} -->
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name"
+                                        class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">نام</label>
+                                    <input type="text" id="name" name="name" required
+                                        class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors"
+                                        placeholder="نام شما">
+                                </div>
+                                <div>
+                                    <label for="email"
+                                        class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">ایمیل</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors font-inter"
+                                        placeholder="email@example.com" dir="ltr">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">موضوع</label>
+                                <input type="text" id="subject" name="subject"
+                                    class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors"
+                                    placeholder="موضوع پیام">
+                            </div>
+                            <div>
+                                <label for="message"
+                                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">پیام</label>
+                                <textarea id="message" name="message" rows="5" required
+                                    class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors resize-none"
+                                    placeholder="متن پیام خود را بنویسید..."></textarea>
+                            </div>
+                            <div>
+                                <button type="submit"
+                                    class="inline-flex items-center gap-2 px-8 py-3 text-sm font-semibold text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-xl transition-all shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 hover:shadow-xl">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    ارسال پیام
+                                </button>
+                            </div>
+                            <!-- Success Message (hidden by default) -->
+                            <div id="formSuccess"
+                                class="hidden items-center gap-3 px-4 py-3 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-xl">
+                                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                                <span>پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="border-t border-slate-200 dark:border-slate-700/50 bg-white dark:bg-slate-900/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                    <i data-lucide="microscope" class="w-4 h-4 text-lab-500 dark:text-lab-400"></i>
+                    <span>© ۱۴۰۳ رضا حسینی. تمامی حقوق محفوظ است.</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" aria-label="ایمیل"
+                        class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-lab-500 dark:hover:text-lab-400 hover:border-lab-300 dark:hover:border-lab-700 transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" aria-label="LinkedIn"
+                        class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-lab-500 dark:hover:text-lab-400 hover:border-lab-300 dark:hover:border-lab-700 transition-colors">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" aria-label="Google Scholar"
+                        class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-lab-500 dark:hover:text-lab-400 hover:border-lab-300 dark:hover:border-lab-700 transition-colors">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" aria-label="ResearchGate"
+                        class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-lab-500 dark:hover:text-lab-400 hover:border-lab-300 dark:hover:border-lab-700 transition-colors">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button id="backToTop" aria-label="بازگشت به بالا"
+        class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-xl bg-lab-500 dark:bg-lab-400 text-white dark:text-slate-900 shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-lab-600 dark:hover:bg-lab-500 hover:scale-110">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ========== TOAST NOTIFICATION ========== -->
+    <div id="toast"
+        class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl shadow-xl text-sm font-medium transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none bg-lab-500 text-white dark:bg-lab-400 dark:text-slate-900">
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initApp();
+        });
+
+        function initApp() {
+            // ===== Dark Mode Toggle =====
+            const darkToggle = document.getElementById('darkToggle');
+            const html = document.documentElement;
+
+            // Load saved preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+
+            darkToggle.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+                // Re-render icons for dark mode toggle visibility
+                lucide.createIcons();
+            });
+
+            // ===== Mobile Menu =====
+            const menuToggle = document.getElementById('menuToggle');
+            const menuClose = document.getElementById('menuClose');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                menuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                menuOverlay.classList.add('opacity-100', 'pointer-events-auto');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                menuOverlay.classList.add('opacity-0', 'pointer-events-none');
+                menuOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                document.body.style.overflow = '';
+            }
+
+            menuToggle.addEventListener('click', openMenu);
+            menuClose.addEventListener('click', closeMenu);
+            menuOverlay.addEventListener('click', closeMenu);
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    closeMenu();
+                });
+            });
+
+            // ===== Navbar Glass Effect on Scroll =====
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+
+                // Navbar background
+                if (scrollY > 50) {
+                    navbar.classList.add('bg-cream/85', 'dark:bg-slate-900/85', 'backdrop-blur-xl', 'border-b', 'border-slate-200/50', 'dark:border-slate-700/50', 'shadow-sm');
+                } else {
+                    navbar.classList.remove('bg-cream/85', 'dark:bg-slate-900/85', 'backdrop-blur-xl', 'border-b', 'border-slate-200/50', 'dark:border-slate-700/50', 'shadow-sm');
+                }
+
+                // Back to top button
+                if (scrollY > 500) {
+                    backToTop.classList.remove('opacity-0', 'pointer-events-none');
+                    backToTop.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    backToTop.classList.add('opacity-0', 'pointer-events-none');
+                    backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+
+                // Active nav link
+                updateActiveNavLink();
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ===== Active Nav Link on Scroll =====
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function updateActiveNavLink() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // ===== Scroll Reveal with Intersection Observer =====
+            const revealElements = document.querySelectorAll('.reveal');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -80px 0px',
+                threshold: 0.1
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        }
+
+        // ===== Contact Form Handler =====
+        function handleContactForm(e) {
+            e.preventDefault();
+            // Django: This will be replaced by actual form submission
+            // For now, show success message
+            const form = document.getElementById('contactForm');
+            const successMsg = document.getElementById('formSuccess');
+
+            successMsg.classList.remove('hidden');
+            successMsg.classList.add('flex');
+
+            // Show toast
+            showToast('پیام شما ارسال شد!');
+
+            // Reset form after delay
+            setTimeout(() => {
+                form.reset();
+                successMsg.classList.add('hidden');
+                successMsg.classList.remove('flex');
+            }, 5000);
+
+            return false;
+        }
+
+        // ===== Toast Notification =====
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
