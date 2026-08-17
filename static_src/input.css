@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-cream: #faf9f6;
+
+    --color-lab-50: #f0faf7;
+    --color-lab-100: #d1f0e4;
+    --color-lab-200: #a3e0cb;
+    --color-lab-300: #6bc9a8;
+    --color-lab-400: #3aad86;
+    --color-lab-500: #1a8a7a;
+    --color-lab-600: #15705f;
+    --color-lab-700: #125a4e;
+    --color-lab-800: #0f4740;
+    --color-lab-900: #0a322c;
+
+    --font-vazir: 'Vazirmatn', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+    --font-lora: 'Lora', serif;
+}
