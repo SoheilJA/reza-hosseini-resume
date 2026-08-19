@@ -6,6 +6,7 @@ from .models import (
     Education,
     Course,
     Experience,
+    Publication,
 )
 
 
@@ -17,5 +18,6 @@ def home(request):
         "education_list": Education.objects.all(),
         "courses": Course.objects.all(),
         "experience_list": Experience.objects.all(),
+        "publications": Publication.objects.all(),
     }
     return render(request, "portfolio/home.html", context)
