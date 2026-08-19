@@ -15,6 +15,7 @@ from .models import (
 @register(SiteSettings)
 class SiteSettingsTranslationOptions(TranslationOptions):
     fields = (
+        "full_name",
         "degree_title",
         "tagline",
         "bio_paragraph",

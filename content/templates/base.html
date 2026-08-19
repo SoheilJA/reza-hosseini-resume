@@ -1,35 +1,99 @@
 {% load static i18n %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}"
-  dir="{% if LANGUAGE_CODE == 'fa' %}
-    rtl
-  {% else %}
-    ltr
-  {% endif %}"
-  class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      {% block title %}
-        {{ site.full_name }} — {{ site.degree_title }}
-      {% endblock %}
-    </title>
-    <meta name="description" content="{{ site.tagline }}" />
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.full_name }} — {{ site.degree_title }}{% endblock %}</title>
+    <meta name="description" content="{{ site.tagline }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/output.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
     <script src="{% static 'js/lucide.js' %}"></script>
-  </head>
-  <body class="bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased overflow-x-hidden font-vazir">
-    {% block content %}
-    {% endblock %}
+</head>
+<body class="bg-cream dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased overflow-x-hidden font-vazir">
 
-    <script>
-      document.addEventListener('DOMContentLoaded', () => lucide.createIcons())
-    </script>
-  </body>
+    <header class="fixed top-0 inset-x-0 z-40 bg-cream/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#hero" class="font-bold text-lab-600 dark:text-lab-400">{{ site.full_name }}</a>
+
+                <nav class="hidden lg:flex items-center gap-0.5">
+                    <a href="#about" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "درباره" %}</a>
+                    <a href="#education" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "تحصیلات" %}</a>
+                    <a href="#courses" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "دوره‌ها" %}</a>
+                    <a href="#experience" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "تجربه" %}</a>
+                    <a href="#publications" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "مقالات" %}</a>
+                    <a href="#projects" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "پروژه‌ها" %}</a>
+                    <a href="#skills" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "مهارت‌ها" %}</a>
+                    <a href="#certificates" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "گواهینامه‌ها" %}</a>
+                    <a href="#contact" class="nav-link px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 rounded-md transition-colors">{% trans "تماس" %}</a>
+                </nav>
+
+                <div class="flex items-center gap-1.5">
+                    <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <button type="submit" name="language" value="fa" class="px-2 py-1 text-xs font-medium transition-colors cursor-pointer {% if LANGUAGE_CODE == 'fa' %}text-lab-600 dark:text-lab-400{% else %}text-slate-400 hover:text-lab-600 dark:hover:text-lab-400{% endif %}">FA</button>
+                        <span class="text-slate-300">/</span>
+                        <button type="submit" name="language" value="en" class="px-2 py-1 text-xs font-medium transition-colors cursor-pointer  {% if LANGUAGE_CODE == 'en' %}text-lab-600 dark:text-lab-400{% else %}text-slate-400 hover:text-lab-600 dark:hover:text-lab-400{% endif %}">EN</button>                    </form>
+
+                    <button id="darkToggle" aria-label="{% trans 'تغییر تم روشن/تاریک' %}" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+
+                    {% if site.cv_file %}
+                    <a href="{{ site.cv_file.url }}" download class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-lg transition-colors shadow-sm">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>{% trans "رزومه PDF" %}</span>
+                    </a>
+                    {% endif %}
+
+                    <button id="menuToggle" aria-label="{% trans 'باز کردن منو' %}" class="lg:hidden p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="menuOverlay" class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+    <aside id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 z-50 w-72 bg-cream dark:bg-slate-800 shadow-2xl lg:hidden overflow-y-auto">
+        <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700">
+            <span class="font-bold text-slate-800 dark:text-slate-100">{% trans "منو" %}</span>
+            <button id="menuClose" aria-label="{% trans 'بستن منو' %}" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <nav class="p-4 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "درباره من" %}</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "تحصیلات" %}</a>
+            <a href="#courses" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "دوره‌ها و کارگاه‌ها" %}</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "تجربه کاری" %}</a>
+            <a href="#publications" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "مقالات" %}</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "پروژه‌های در حال انجام" %}</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "مهارت‌ها" %}</a>
+            <a href="#certificates" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "گواهینامه‌ها" %}</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 text-slate-700 dark:text-slate-200 hover:bg-lab-50 dark:hover:bg-lab-900/30 hover:text-lab-600 dark:hover:text-lab-400 rounded-lg transition-colors font-medium">{% trans "تماس با من" %}</a>
+        </nav>
+        {% if site.cv_file %}
+        <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+            <a href="{{ site.cv_file.url }}" download class="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-medium text-white bg-lab-500 hover:bg-lab-600 rounded-lg transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                {% trans "دانلود رزومه PDF" %}
+            </a>
+        </div>
+        {% endif %}
+    </aside>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
 </html>

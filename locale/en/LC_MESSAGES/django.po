@@ -1,0 +1,139 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-19 06:41+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\content\templates\base.html:25
+msgid "درباره"
+msgstr "About me"
+
+#: .\content\templates\base.html:26 .\content\templates\base.html:74
+msgid "تحصیلات"
+msgstr "Education"
+
+#: .\content\templates\base.html:27
+msgid "دوره‌ها"
+msgstr "Courses"
+
+#: .\content\templates\base.html:28
+msgid "تجربه"
+msgstr "Experience"
+
+#: .\content\templates\base.html:29 .\content\templates\base.html:77
+msgid "مقالات"
+msgstr "Publications"
+
+#: .\content\templates\base.html:30
+msgid "پروژه‌ها"
+msgstr "Projects"
+
+#: .\content\templates\base.html:31 .\content\templates\base.html:79
+msgid "مهارت‌ها"
+msgstr "Skills"
+
+#: .\content\templates\base.html:32 .\content\templates\base.html:80
+msgid "گواهینامه‌ها"
+msgstr "Certificates"
+
+#: .\content\templates\base.html:33
+msgid "تماس"
+msgstr "Contact"
+
+#: .\content\templates\base.html:44
+msgid "تغییر تم روشن/تاریک"
+msgstr "Toggle light/dark theme"
+
+#: .\content\templates\base.html:52
+msgid "رزومه PDF"
+msgstr "Resume PDF"
+
+#: .\content\templates\base.html:56
+msgid "باز کردن منو"
+msgstr "Open menu"
+
+#: .\content\templates\base.html:67
+msgid "منو"
+msgstr "Menu"
+
+#: .\content\templates\base.html:68
+msgid "بستن منو"
+msgstr "Close menu"
+
+#: .\content\templates\base.html:73 .\content\templates\portfolio\home.html:61
+msgid "درباره من"
+msgstr "About me"
+
+#: .\content\templates\base.html:75
+msgid "دوره‌ها و کارگاه‌ها"
+msgstr "Courses & Workshops"
+
+#: .\content\templates\base.html:76
+msgid "تجربه کاری"
+msgstr "Work Experience"
+
+#: .\content\templates\base.html:78
+msgid "پروژه‌های در حال انجام"
+msgstr "Ongoing Projects"
+
+#: .\content\templates\base.html:81 .\content\templates\portfolio\home.html:36
+msgid "تماس با من"
+msgstr "Contact Me"
+
+#: .\content\templates\base.html:87
+msgid "دانلود رزومه PDF"
+msgstr "Download Resume PDF"
+
+#: .\content\templates\portfolio\home.html:15
+msgid "پژوهشگر فعال"
+msgstr "Active Researcher"
+
+#: .\content\templates\portfolio\home.html:31
+msgid "دانلود رزومه"
+msgstr "Download Resume"
+
+#: .\content\templates\portfolio\home.html:62
+msgid "پژوهشگر باکتری‌ شناسی"
+msgstr "Bacteriology Researcher"
+
+#: .\content\templates\portfolio\home.html:76
+msgid "حوزه‌های پژوهشی"
+msgstr "Research Interests"
+
+#: .\content\templates\portfolio\home.html:96
+msgid "سوابق تحصیلی"
+msgstr "Education"
+
+#: .\content\templates\portfolio\home.html:117
+msgid "معدل"
+msgstr "GPA"
+
+#: .\content\templates\portfolio\home.html:122
+msgid "عنوان پایان‌ نامه"
+msgstr "Thesis Title"
+
+#: .\content\templates\portfolio\home.html:127
+msgid "استاد راهنما"
+msgstr "Supervisor"
+
+#: .\content\templates\portfolio\home.html:142
+msgid "دوره ها و کارگاه ها"
+msgstr "Courses & Workshops"
+
+#: .\content\templates\portfolio\home.html:186
+msgid "تجربیات پژوهشی و کاری"
+msgstr "Research & Work Experience"
