@@ -25,7 +25,7 @@ SECRET_KEY = "django-insecure-77wk$v%=!--la_+*va3f7)o+x%e1msei)(_(dae$h@t1#@(!gq
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost:8000", "127.0.0.1:8000", "kalofy.ir"]
 
 
 # Application definition
@@ -66,7 +66,6 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
-
             ],
         },
     },

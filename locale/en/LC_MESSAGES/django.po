@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-19 07:13+0330\n"
+"POT-Creation-Date: 2026-08-19 07:17+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -158,14 +158,30 @@ msgstr "Accepted"
 msgid "پروژه های در حال انجام"
 msgstr "Ongoing Projects"
 
-#: .\content\templates\portfolio\home.html:322
+#: .\content\templates\portfolio\home.html:324
 msgid "مهارت ها و تکنیک های آزمایشگاهی"
 msgstr "Skills & Laboratory Techniques"
 
-#: .\content\templates\portfolio\home.html:330
+#: .\content\templates\portfolio\home.html:332
 msgid "تکنیک ها و مهارت های آزمایشگاهی"
 msgstr "Laboratory Techniques & Skills"
 
-#: .\content\templates\portfolio\home.html:346
+#: .\content\templates\portfolio\home.html:348
 msgid "زبان خارجی"
 msgstr "Foreign Language"
+
+#: .\content\templates\portfolio\home.html:371
+msgid "گواهینامه ها و افتخارات"
+msgstr "Certificates & Awards"
+
+#: .\content\templates\portfolio\home.html:384
+msgid "سریال"
+msgstr "Serial"
+
+#: .\content\templates\portfolio\home.html:386
+msgid "بدون انقضا"
+msgstr "No Expiry"
+
+#: .\content\templates\portfolio\home.html:391
+msgid "تایید گواهینامه"
+msgstr "Verify Certificate"
