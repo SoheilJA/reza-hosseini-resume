@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-19 06:57+0330\n"
+"POT-Creation-Date: 2026-08-19 07:13+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -153,3 +153,19 @@ msgstr "Under Review"
 #: .\content\templates\portfolio\home.html:254
 msgid "پذیرفته شده"
 msgstr "Accepted"
+
+#: .\content\templates\portfolio\home.html:290
+msgid "پروژه های در حال انجام"
+msgstr "Ongoing Projects"
+
+#: .\content\templates\portfolio\home.html:322
+msgid "مهارت ها و تکنیک های آزمایشگاهی"
+msgstr "Skills & Laboratory Techniques"
+
+#: .\content\templates\portfolio\home.html:330
+msgid "تکنیک ها و مهارت های آزمایشگاهی"
+msgstr "Laboratory Techniques & Skills"
+
+#: .\content\templates\portfolio\home.html:346
+msgid "زبان خارجی"
+msgstr "Foreign Language"

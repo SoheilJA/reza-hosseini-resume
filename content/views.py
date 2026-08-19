@@ -7,6 +7,8 @@ from .models import (
     Course,
     Experience,
     Publication,
+    Project,
+    Skill,
 )
 
 
@@ -19,5 +21,8 @@ def home(request):
         "courses": Course.objects.all(),
         "experience_list": Experience.objects.all(),
         "publications": Publication.objects.all(),
+        "projects": Project.objects.all(),
+        "technique_skills": Skill.objects.filter(category="technique"),
+        "language_skills": Skill.objects.filter(category="language"),
     }
     return render(request, "portfolio/home.html", context)
