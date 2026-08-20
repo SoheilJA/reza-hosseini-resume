@@ -25,7 +25,7 @@ SECRET_KEY = "django-insecure-77wk$v%=!--la_+*va3f7)o+x%e1msei)(_(dae$h@t1#@(!gq
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost:8000", "127.0.0.1:8000", "kalofy.ir"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1" ,"kalofy.ir"]
 
 
 # Application definition
@@ -114,8 +114,6 @@ USE_I18N = True
 USE_TZ = True
 
 LOCALE_PATHS = [BASE_DIR / "locale"]
-
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = "fa"
 MODELTRANSLATION_LANGUAGES = ("fa", "en")

@@ -13,11 +13,6 @@ class SiteSettings(models.Model):
     phone = models.CharField(max_length=30, blank=True)
     location = models.CharField(max_length=200, blank=True)
 
-    contact_recipient_email = models.EmailField(
-        help_text="ایمیلی که پیام های فرم تماس بهش ارسال میشه"
-    )
-    send_contact_email = models.BooleanField(default=True)
-
     footer_copyright = models.CharField(max_length=300, blank=True)
 
     class Meta:

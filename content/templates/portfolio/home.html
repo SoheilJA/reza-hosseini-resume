@@ -1,399 +1,495 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 {% load i18n portfolio_extras %}
 {% load i18n %}
 {% block content %}
-<section id="hero" class="relative min-h-screen flex items-center hex-pattern overflow-hidden">
+  {% comment %}Hero{% endcomment %}
+  <section id="hero" class="relative min-h-screen flex items-center hex-pattern overflow-hidden">
     <div class="absolute top-20 start-10 w-72 h-72 bg-lab-100 dark:bg-lab-900/20 rounded-full blur-3xl opacity-50"></div>
     <div class="absolute bottom-20 end-10 w-96 h-96 bg-lab-50 dark:bg-lab-900/10 rounded-full blur-3xl opacity-40"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
-        <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
-            <div class="lg:col-span-3 space-y-6">
-                <div class="reveal">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-full">
-                        <span class="w-1.5 h-1.5 bg-lab-500 dark:bg-lab-400 rounded-full animate-pulse"></span>
-                        {% trans "پژوهشگر فعال" %}
-                    </span>
-                </div>
-                <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
-                    {{ site.full_name }}
-                </h1>
-                <p class="reveal reveal-delay-2 font-lora text-xl sm:text-2xl text-slate-600 dark:text-slate-300 italic font-medium">
-                    {{ site.degree_title }}
-                </p>
-                <p class="reveal reveal-delay-2 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                    {{ site.tagline }}
-                </p>
-                <div class="reveal reveal-delay-3 flex flex-wrap gap-3 pt-2">
-                    {% if site.cv_file %}
-                    <a href="{{ site.cv_file.url }}" download class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-xl transition-all shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 hover:shadow-xl hover:shadow-lab-500/30">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        {% trans "دانلود رزومه" %}
-                    </a>
-                    {% endif %}
-                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 hover:bg-lab-100 dark:hover:bg-lab-900/50 rounded-xl transition-all">
-                        <i data-lucide="mail" class="w-4 h-4"></i>
-                        {% trans "تماس با من" %}
-                    </a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-2 flex justify-center reveal reveal-delay-2">
-                <div class="relative">
-                    <div class="w-64 h-72 sm:w-72 sm:h-80 lg:w-80 lg:h-96 rounded-3xl overflow-hidden hex-pattern bg-lab-50 dark:bg-lab-900/20 border border-lab-200/50 dark:border-lab-800/30 relative">
-                        {% if site.profile_image %}
-                        <img src="{{ site.profile_image.url }}" alt="{{ site.full_name }}" class="w-full h-full object-contain object-bottom relative z-10">
-                        {% else %}
-                        <svg class="profile-silhouette w-full h-full" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="160" cy="110" rx="55" ry="65" fill="currentColor" opacity="0.18"/>
-                        </svg>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="about" class="py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal text-center mb-14">
-            <span class="inline-block text-xs font-semibold text-lab-600 dark:text-lab-400 tracking-widest uppercase mb-2">{% trans "درباره من" %}</span>
-            <h2 class="text-3xl sm:text-4xl font-bold">{% trans "پژوهشگر باکتری‌ شناسی" %}</h2>
-        </div>
-
-        <div class="grid lg:grid-cols-3 gap-10 items-start">
-            <div class="lg:col-span-2 reveal reveal-delay-1">
-                <div class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 leading-loose">
-                    {{ site.bio_paragraph|linebreaksbr }}
-                </div>
-            </div>
-
-            {% if research_interests %}
-            <div class="reveal reveal-delay-2 bg-lab-50 dark:bg-lab-900/20 border border-lab-200/60 dark:border-lab-800/40 rounded-2xl p-6">
-                <h3 class="font-bold text-lab-700 dark:text-lab-400 mb-4 flex items-center gap-2">
-                    <i data-lucide="microscope" class="w-5 h-5"></i>
-                    {% trans "حوزه‌های پژوهشی" %}
-                </h3>
-                <ul class="space-y-3">
-                    {% for interest in research_interests %}
-                    <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
-                        <span class="w-1.5 h-1.5 mt-1.5 bg-lab-500 dark:bg-lab-400 rounded-full shrink-0"></span>
-                        {{ interest.title }}
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-3 space-y-6">
+          <div class="reveal">
+            <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-full">
+              <span class="w-1.5 h-1.5 bg-lab-500 dark:bg-lab-400 rounded-full animate-pulse"></span>
+              {% trans 'پژوهشگر فعال' %}
+            </span>
+          </div>
+          <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">{{ site.full_name }}</h1>
+          <p class="reveal reveal-delay-2 font-lora text-xl sm:text-2xl text-slate-600 dark:text-slate-300 italic font-medium">{{ site.degree_title }}</p>
+          <p class="reveal reveal-delay-2 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">{{ site.tagline }}</p>
+          <div class="reveal reveal-delay-3 flex flex-wrap gap-3 pt-2">
+            {% if site.cv_file %}
+              <a href="{{ site.cv_file.url }}" download class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-lab-500 hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-xl transition-all shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 hover:shadow-xl hover:shadow-lab-500/30">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                {% trans 'دانلود رزومه' %}
+              </a>
             {% endif %}
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 hover:bg-lab-100 dark:hover:bg-lab-900/50 rounded-xl transition-all">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              {% trans 'تماس با من' %}
+            </a>
+          </div>
         </div>
-    </div>
-</section>
 
-<section id="education" class="py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Education</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "سوابق تحصیلی" %}</h2>
+        <div class="lg:col-span-2 flex justify-center reveal reveal-delay-2">
+          <div class="relative">
+            <div class="w-64 h-72 sm:w-72 sm:h-80 lg:w-80 lg:h-96 rounded-3xl overflow-hidden hex-pattern bg-lab-50 dark:bg-lab-900/20 border border-lab-200/50 dark:border-lab-800/30 relative">
+              {% if site.profile_image %}
+                <img src="{{ site.profile_image.url }}" alt="{{ site.full_name }}" class="w-full h-full object-contain object-bottom relative z-10" />
+              {% else %}
+                <svg class="profile-silhouette w-full h-full" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="160" cy="110" rx="55" ry="65" fill="currentColor" opacity="0.18" />
+                </svg>
+              {% endif %}
+            </div>
+          </div>
         </div>
-        {% if education_list %}
+      </div>
+    </div>
+  </section>
+
+  {% comment %}About{% endcomment %}
+  <section id="about" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center mb-14">
+        <span class="inline-block text-xs font-semibold text-lab-600 dark:text-lab-400 tracking-widest uppercase mb-2">{% trans 'درباره من' %}</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">{% trans 'پژوهشگر باکتری‌ شناسی' %}</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-10 items-start">
+        <div class="lg:col-span-2 reveal reveal-delay-1">
+          <div class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 leading-loose">{{ site.bio_paragraph|linebreaksbr }}</div>
+        </div>
+
+        {% if research_interests %}
+          <div class="reveal reveal-delay-2 bg-lab-50 dark:bg-lab-900/20 border border-lab-200/60 dark:border-lab-800/40 rounded-2xl p-6">
+            <h3 class="font-bold text-lab-700 dark:text-lab-400 mb-4 flex items-center gap-2">
+              <i data-lucide="microscope" class="w-5 h-5"></i>
+              {% trans 'حوزه‌های پژوهشی' %}
+            </h3>
+            <ul class="space-y-3">
+              {% for interest in research_interests %}
+                <li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+                  <span class="w-1.5 h-1.5 mt-1.5 bg-lab-500 dark:bg-lab-400 rounded-full shrink-0"></span>
+                  {{ interest.title }}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% comment %}Education{% endcomment %}
+  <section id="education" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Education</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'سوابق تحصیلی' %}</h2>
+      </div>
+      {% if education_list %}
         <div class="relative ps-10">
-            <div class="timeline-line"></div>
-            {% for edu in education_list %}
+          <div class="timeline-line"></div>
+          {% for edu in education_list %}
             <div class="relative pb-12 last:pb-0 reveal">
-                <div class="timeline-dot"></div>
-                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300">
-                    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">{{ edu.degree_title }}</h3>
-                            <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mt-1">{{ edu.university }}</p>
-                        </div>
-                        <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
-                            <i data-lucide="calendar" class="w-3 h-3"></i>
-                            {{ edu.period_text }}
-                        </span>
-                    </div>
-                    {% if edu.gpa %}
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
-                        <strong>{% trans "معدل" %}:</strong> {{ edu.gpa }}
-                    </p>
-                    {% endif %}
-                    {% if edu.thesis_title %}
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
-                        <strong>{% trans "عنوان پایان‌ نامه" %}:</strong> {{ edu.thesis_title }}
-                    </p>
-                    {% endif %}
-                    {% if edu.supervisor %}
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        <strong>{% trans "استاد راهنما" %}:</strong> {{ edu.supervisor }}
-                    </p>
-                    {% endif %}
+              <div class="timeline-dot"></div>
+              <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-shadow duration-300">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">{{ edu.degree_title }}</h3>
+                    <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mt-1">{{ edu.university }}</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
+                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                    {{ edu.period_text }}
+                  </span>
                 </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
-</section>
-
-<section id="courses" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Courses &amp; Workshops</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "دوره ها و کارگاه ها" %}</h2>
-        </div>
-        {% if courses %}
-        <div class="space-y-6">
-            {% for course in courses %}
-            <div class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300">
-                <div class="flex items-start gap-4">
-                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
-                        <i data-lucide="graduation-cap" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-                            <h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm">{{ course.title }}</h3>
-                            {% if course.period_text %}
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
-                                {{ course.period_text }}
-                            </span>
-                            {% endif %}
-                        </div>
-                        {% if course.description %}
-                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
-                            {{ course.description }}
-                        </p>
-                        {% endif %}
-                        {% if course.tags %}
-                        <div class="flex flex-wrap gap-1.5">
-                            {% for tag in course.tags|split %}
-                            <span class="px-2 py-1 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 rounded-md">{{ tag }}</span>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
-</section>
-
-<section id="experience" class="py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Experience</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "تجربیات پژوهشی و کاری" %}</h2>
-        </div>
-        {% if experience_list %}
-        <div class="space-y-6">
-            {% for exp in experience_list %}
-            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 sm:p-8 hover:shadow-lg transition-all duration-300 group">
-                <div class="flex items-start gap-4">
-                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
-                        <i data-lucide="briefcase" class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">{{ exp.title }}</h3>
-                            {% if exp.period_text %}
-                            <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
-                                <i data-lucide="calendar" class="w-3 h-3"></i>
-                                {{ exp.period_text }}
-                            </span>
-                            {% endif %}
-                        </div>
-                        <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mb-3">{{ exp.organization }}</p>
-                        {% if exp.description %}
-                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            {{ exp.description }}
-                        </p>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
-</section>
-
-<section id="publications" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Publications</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "مقالات و انتشارات" %}</h2>
-        </div>
-        {% if publications %}
-        <div class="space-y-4">
-            {% for pub in publications %}
-            <article class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-300">
-                <div class="flex gap-3 sm:gap-4">
-                    <span class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center text-lab-600 dark:text-lab-400 font-bold font-inter text-xs">{{ forloop.counter }}</span>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-lora text-sm italic">
-                            {{ pub.title }}
-                        </h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-                            <span class="font-lora italic font-medium">{{ pub.venue }}</span>{% if pub.date_text %} — {{ pub.date_text }}{% endif %}
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2 mt-2.5">
-                            {% if pub.status == 'published' %}
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/40 rounded-full">
-                                <i data-lucide="check-circle-2" class="w-3 h-3"></i>
-                                {% trans "منتشر شده" %}
-                            </span>
-                            {% elif pub.status == 'under_review' %}
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-full">
-                                <i data-lucide="clock" class="w-3 h-3"></i>
-                                {% trans "مرحله داوری" %}
-                            </span>
-                            {% elif pub.status == 'accepted' %}
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/40 rounded-full">
-                                <i data-lucide="bookmark" class="w-3 h-3"></i>
-                                {% trans "پذیرفته شده" %}
-                            </span>
-                            {% endif %}
-                            {% if pub.role %}
-                            <span class="px-2 py-0.5 text-xs font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-full">{{ pub.role }}</span>
-                            {% endif %}
-                        </div>
-                        {% if pub.doi_url or pub.pdf_url %}
-                        <div class="flex gap-3 mt-3">
-                            {% if pub.doi_url %}
-                            <a href="{{ pub.doi_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors">
-                                <i data-lucide="external-link" class="w-3 h-3"></i>
-                                <span class="font-inter">DOI</span>
-                            </a>
-                            {% endif %}
-                            {% if pub.pdf_url %}
-                            <a href="{{ pub.pdf_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors">
-                                <i data-lucide="file-text" class="w-3 h-3"></i>
-                                <span class="font-inter">PDF</span>
-                            </a>
-                            {% endif %}
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-            </article>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
-</section>
-
-<section id="projects" class="py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Ongoing Projects</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "پروژه های در حال انجام" %}</h2>
-        </div>
-        {% if projects %}
-        <div class="grid md:grid-cols-2 gap-5">
-            {% for proj in projects %}
-            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
-                <div class="absolute top-0 start-0 w-1 h-full bg-amber-400 dark:bg-amber-500"></div>
-                <div class="flex items-start gap-3 mb-3">
-                    <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center">
-                        <i data-lucide="loader" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
-                    </div>
-                    <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-full">{{ proj.status_label }}</span>
-                </div>
-                <h3 class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-lora text-sm italic mb-2">
-                    {{ proj.title }}
-                </h3>
-                {% if proj.description %}
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {{ proj.description }}
-                </p>
+                {% if edu.gpa %}
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
+                    <strong>{% trans 'معدل' %}:</strong> {{ edu.gpa }}
+                  </p>
                 {% endif %}
+                {% if edu.thesis_title %}
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
+                    <strong>{% trans 'عنوان پایان‌ نامه' %}:</strong> {{ edu.thesis_title }}
+                  </p>
+                {% endif %}
+                {% if edu.supervisor %}
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <strong>{% trans 'استاد راهنما' %}:</strong> {{ edu.supervisor }}
+                  </p>
+                {% endif %}
+              </div>
             </div>
-            {% endfor %}
+          {% endfor %}
         </div>
-        {% endif %}
+      {% endif %}
     </div>
-</section>
+  </section>
 
-{% comment %} Skills {% endcomment %}
-<section id="skills" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+  {% comment %}Courses{% endcomment %}
+  <section id="courses" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Skills</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "مهارت ها و تکنیک های آزمایشگاهی" %}</h2>
-        </div>
-        <div class="reveal">
-            {% if technique_skills %}
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
-                    <i data-lucide="flask-conical" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Courses &amp; Workshops</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'دوره ها و کارگاه ها' %}</h2>
+      </div>
+      {% if courses %}
+        <div class="space-y-6">
+          {% for course in courses %}
+            <div class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
                 </div>
-                <h3 class="font-bold text-slate-800 dark:text-slate-100">{% trans "تکنیک ها و مهارت های آزمایشگاهی" %}</h3>
-            </div>
-            <div class="flex flex-wrap gap-2 mb-8">
-                {% for skill in technique_skills %}
-                <span class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg">
-                    {{ skill.name }}{% if skill.level %} ({{ skill.level }}){% endif %}
-                </span>
-                {% endfor %}
-            </div>
-            {% endif %}
-
-            {% if language_skills %}
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
-                    <i data-lucide="globe" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
-                </div>
-                <h3 class="font-bold text-slate-800 dark:text-slate-100">{% trans "زبان خارجی" %}</h3>
-            </div>
-            <div class="flex flex-wrap gap-3">
-                {% for skill in language_skills %}
-                <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-600 rounded-xl">
-                    <span class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ skill.name }}</span>
-                    {% if skill.level %}
-                    <span class="text-xs text-lab-600 dark:text-lab-400 font-medium">{{ skill.level }}</span>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm">{{ course.title }}</h3>
+                    {% if course.period_text %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">{{ course.period_text }}</span>
                     {% endif %}
+                  </div>
+                  {% if course.description %}
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">{{ course.description }}</p>
+                  {% endif %}
+                  {% if course.tags %}
+                    <div class="flex flex-wrap gap-1.5">
+                      {% for tag in course.tags|split %}
+                        <span class="px-2 py-1 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 rounded-md">{{ tag }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
                 </div>
-                {% endfor %}
+              </div>
             </div>
-            {% endif %}
+          {% endfor %}
         </div>
+      {% endif %}
     </div>
-</section>
+  </section>
 
-{% comment %} Certificate {% endcomment %}
-<section id="certificates" class="py-20 lg:py-28">
+  {% comment %}Experience{% endcomment %}
+  <section id="experience" class="py-20 lg:py-28">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal">
-            <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Certificates &amp; Awards</span>
-            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans "گواهینامه ها و افتخارات" %}</h2>
-        </div>
-        {% if certificates %}
-        <div class="space-y-3">
-            {% for cert in certificates %}
-            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 hover:shadow-md transition-all duration-300 flex items-start gap-3">
-                <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center mt-0.5">
-                    <i data-lucide="award" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Experience</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'تجربیات پژوهشی و کاری' %}</h2>
+      </div>
+      {% if experience_list %}
+        <div class="space-y-6">
+          {% for exp in experience_list %}
+            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 sm:p-8 hover:shadow-lg transition-all duration-300 group">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
                 </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">{{ exp.title }}</h3>
+                    {% if exp.period_text %}
+                      <span class="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-lab-600 dark:text-lab-400 bg-lab-50 dark:bg-lab-900/30 rounded-full font-inter">
+                        <i data-lucide="calendar" class="w-3 h-3"></i>
+                        {{ exp.period_text }}
+                      </span>
+                    {% endif %}
+                  </div>
+                  <p class="text-lab-600 dark:text-lab-400 font-medium text-sm mb-3">{{ exp.organization }}</p>
+                  {% if exp.description %}
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{{ exp.description }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% comment %}Publications{% endcomment %}
+  <section id="publications" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Publications</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'مقالات و انتشارات' %}</h2>
+      </div>
+      {% if publications %}
+        <div class="space-y-4">
+          {% for pub in publications %}
+            <article class="reveal bg-cream dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6 hover:shadow-md transition-all duration-300">
+              <div class="flex gap-3 sm:gap-4">
+                <span class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center text-lab-600 dark:text-lab-400 font-bold font-inter text-xs">{{ forloop.counter }}</span>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-sm text-slate-800 dark:text-slate-100">{{ cert.title }}</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        {% if cert.issuer %}<span class="font-medium">{{ cert.issuer }}</span> — {% endif %}
-                        {% if cert.serial_number %}{% trans "سریال" %}: <span class="font-mono">{{ cert.serial_number }}</span> — {% endif %}
-                        {% if cert.date_text %}{{ cert.date_text }} — {% endif %}
-                        {% if cert.no_expiry %}<span class="text-emerald-600 dark:text-emerald-400 font-medium">{% trans "بدون انقضا" %}</span>{% endif %}
-                    </p>
-                    {% if cert.verify_url %}
-                    <a href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors mt-1.5">
-                        <i data-lucide="external-link" class="w-3 h-3"></i>
-                        {% trans "تایید گواهینامه" %}
-                    </a>
+                  <h3 class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-lora text-sm italic">{{ pub.title }}</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="font-lora italic font-medium">{{ pub.venue }}</span>{% if pub.date_text %}
+                      — {{ pub.date_text }}
                     {% endif %}
+                  </p>
+                  <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                    {% if pub.status == 'published' %}
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/40 rounded-full">
+                        <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                        {% trans 'منتشر شده' %}
+                      </span>
+                    {% elif pub.status == 'under_review' %}
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-full">
+                        <i data-lucide="clock" class="w-3 h-3"></i>
+                        {% trans 'مرحله داوری' %}
+                      </span>
+                    {% elif pub.status == 'accepted' %}
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/40 rounded-full">
+                        <i data-lucide="bookmark" class="w-3 h-3"></i>
+                        {% trans 'پذیرفته شده' %}
+                      </span>
+                    {% endif %}
+                    {% if pub.role %}
+                      <span class="px-2 py-0.5 text-xs font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-full">{{ pub.role }}</span>
+                    {% endif %}
+                  </div>
+                  {% if pub.doi_url or pub.pdf_url %}
+                    <div class="flex gap-3 mt-3">
+                      {% if pub.doi_url %}
+                        <a href="{{ pub.doi_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors">
+                          <i data-lucide="external-link" class="w-3 h-3"></i>
+                          <span class="font-inter">DOI</span>
+                        </a>
+                      {% endif %}
+                      {% if pub.pdf_url %}
+                        <a href="{{ pub.pdf_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors">
+                          <i data-lucide="file-text" class="w-3 h-3"></i>
+                          <span class="font-inter">PDF</span>
+                        </a>
+                      {% endif %}
+                    </div>
+                  {% endif %}
                 </div>
-            </div>
-            {% endfor %}
+              </div>
+            </article>
+          {% endfor %}
         </div>
-        {% endif %}
+      {% endif %}
     </div>
-</section>
+  </section>
+
+  {% comment %}Projects{% endcomment %}
+  <section id="projects" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Ongoing Projects</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'پروژه های در حال انجام' %}</h2>
+      </div>
+      {% if projects %}
+        <div class="grid md:grid-cols-2 gap-5">
+          {% for proj in projects %}
+            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
+              <div class="absolute top-0 start-0 w-1 h-full bg-amber-400 dark:bg-amber-500"></div>
+              <div class="flex items-start gap-3 mb-3">
+                <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center">
+                  <i data-lucide="loader" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-full">{{ proj.status_label }}</span>
+              </div>
+              <h3 class="font-semibold text-slate-800 dark:text-slate-100 leading-relaxed font-lora text-sm italic mb-2">{{ proj.title }}</h3>
+              {% if proj.description %}
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{{ proj.description }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% comment %}Skills{% endcomment %}
+  <section id="skills" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Skills</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'مهارت ها و تکنیک های آزمایشگاهی' %}</h2>
+      </div>
+      <div class="reveal">
+        {% if technique_skills %}
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+              <i data-lucide="flask-conical" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 dark:text-slate-100">{% trans 'تکنیک ها و مهارت های آزمایشگاهی' %}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-8">
+            {% for skill in technique_skills %}
+              <span class="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg">
+                {{ skill.name }}{% if skill.level %}
+                  ({{ skill.level }})
+                {% endif %}
+              </span>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if language_skills %}
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center">
+              <i data-lucide="globe" class="w-5 h-5 text-lab-500 dark:text-lab-400"></i>
+            </div>
+            <h3 class="font-bold text-slate-800 dark:text-slate-100">{% trans 'زبان خارجی' %}</h3>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            {% for skill in language_skills %}
+              <div class="flex items-center gap-3 px-4 py-3 bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-600 rounded-xl">
+                <span class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ skill.name }}</span>
+                {% if skill.level %}
+                  <span class="text-xs text-lab-600 dark:text-lab-400 font-medium">{{ skill.level }}</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% comment %}Certificate{% endcomment %}
+  <section id="certificates" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Certificates &amp; Awards</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'گواهینامه ها و افتخارات' %}</h2>
+      </div>
+      {% if certificates %}
+        <div class="space-y-3">
+          {% for cert in certificates %}
+            <div class="reveal bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 hover:shadow-md transition-all duration-300 flex items-start gap-3">
+              <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center mt-0.5">
+                <i data-lucide="award" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-sm text-slate-800 dark:text-slate-100">{{ cert.title }}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  {% if cert.issuer %}
+                    <span class="font-medium">{{ cert.issuer }}</span> —
+                  {% endif %}
+                  {% if cert.serial_number %}
+                    {% trans 'سریال' %}: <span class="font-mono">{{ cert.serial_number }}</span> —
+                  {% endif %}
+                  {% if cert.date_text %}
+                    {{ cert.date_text }} —
+                  {% endif %}
+                  {% if cert.no_expiry %}
+                    <span class="text-emerald-600 dark:text-emerald-400 font-medium">{% trans 'بدون انقضا' %}</span>
+                  {% endif %}
+                </p>
+                {% if cert.verify_url %}
+                  <a href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-lab-600 dark:text-lab-400 hover:text-lab-700 dark:hover:text-lab-300 transition-colors mt-1.5">
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                    {% trans 'تایید گواهینامه' %}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% comment %}Contact{% endcomment %}
+  <section id="contact" class="py-20 lg:py-28 bg-white dark:bg-slate-800/50 hex-pattern">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal">
+        <span class="text-xs font-semibold text-lab-500 dark:text-lab-400 tracking-wider uppercase font-inter">Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12">{% trans 'تماس با من' %}</h2>
+      </div>
+      <div class="grid lg:grid-cols-5 gap-12">
+        <div class="lg:col-span-2 space-y-6 reveal">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            {% trans 'برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات زیر با من در تماس باشید.' %}
+          </p>
+          <div class="space-y-4">
+            {% if site.email %}
+              <a href="mailto:{{ site.email }}" class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group">
+                <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors flex-shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                </div>
+                <span class="text-sm font-inter break-all">{{ site.email }}</span>
+              </a>
+            {% endif %}
+            {% if site.phone %}
+              <a href="tel:{{ site.phone }}" class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-lab-500 dark:hover:text-lab-400 transition-colors group">
+                <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center group-hover:bg-lab-500 group-hover:border-lab-500 dark:group-hover:bg-lab-400 dark:group-hover:border-lab-400 transition-colors flex-shrink-0">
+                  <i data-lucide="phone" class="w-4 h-4 text-lab-500 dark:text-lab-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors"></i>
+                </div>
+                <span class="text-sm font-inter" dir="ltr">{{ site.phone }}</span>
+              </a>
+            {% endif %}
+            {% if site.location %}
+              <div class="flex items-center gap-3 text-slate-600 dark:text-slate-300">
+                <div class="w-10 h-10 rounded-xl bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-lab-500 dark:text-lab-400"></i>
+                </div>
+                <span class="text-sm">{{ site.location }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          {% if social_links %}
+            <div class="flex flex-wrap gap-3 pt-2">
+              {% for link in social_links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.platform_name }}" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-lab-500 dark:hover:text-lab-400 hover:border-lab-300 dark:hover:border-lab-700 transition-colors">
+                  {% if link.icon_name == 'orcid' %}
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 14.372c-.04.04-.12.04-.16 0a.113.113 0 010-.16c.04-.04.12-.04.16 0 .04.04.04.12 0 .16zm-.24-.24a.226.226 0 01-.32 0 .226.226 0 010-.32.226.226 0 01.32 0c.08.08.08.24 0 .32zm3.24 2.04a.339.339 0 01-.48 0l-2.16-2.16a.339.339 0 010-.48l2.16-2.16c.12-.12.36-.12.48 0l2.16 2.16c.12.12.12.36 0 .48l-2.16 2.16zm4.8-3.84a.339.339 0 01-.48 0l-1.68-1.68a.339.339 0 010-.48l1.68-1.68c.12-.12.36-.12.48 0l1.68 1.68c.12.12.12.36 0 .48l-1.68 1.68z" />
+                    </svg>
+                  {% else %}
+                    <i data-lucide="{{ link.icon_name }}" class="w-4 h-4"></i>
+                  {% endif %}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="lg:col-span-3 reveal reveal-delay-1">
+          <form id="contactForm" method="POST" action="" class="space-y-5">
+            {% csrf_token %}
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{% trans 'نام' %}</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors" placeholder="{% trans 'نام شما' %}" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{% trans 'ایمیل' %}</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors font-inter" placeholder="email@example.com" dir="ltr" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{% trans 'موضوع' %}</label>
+              <input type="text" id="subject" name="subject" class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors" placeholder="{% trans 'موضوع پیام' %}" />
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{% trans 'پیام' %}</label>
+              <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 text-sm bg-cream dark:bg-slate-900/60 border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-lab-500/50 focus:border-lab-500 dark:focus:border-lab-400 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors resize-none" placeholder="{% trans 'متن پیام خود را بنویسید...' %}"></textarea>
+            </div>
+            <div>
+              <button type="submit" class="inline-flex items-center gap-2 px-8 py-3 text-sm font-semibold text-white bg-lab-500 cursor-pointer hover:bg-lab-600 dark:bg-lab-400 dark:hover:bg-lab-500 rounded-xl transition-all shadow-lg shadow-lab-500/25 dark:shadow-lab-400/20 hover:shadow-xl">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                {% trans 'ارسال پیام' %}
+              </button>
+            </div>
+            {% if messages %}
+              {% for message in messages %}
+                <div class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-lab-700 dark:text-lab-300 bg-lab-50 dark:bg-lab-900/30 border border-lab-200 dark:border-lab-800 rounded-xl">
+                  <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                  <span>{% trans 'پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد.' %}</span>
+                </div>
+              {% endfor %}
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock %}

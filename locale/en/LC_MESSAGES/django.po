@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-19 07:17+0330\n"
+"POT-Creation-Date: 2026-08-19 07:35+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,6 +91,7 @@ msgid "پروژه‌های در حال انجام"
 msgstr "Ongoing Projects"
 
 #: .\content\templates\base.html:81 .\content\templates\portfolio\home.html:36
+#: .\content\templates\portfolio\home.html:408
 msgid "تماس با من"
 msgstr "Contact Me"
 
@@ -185,3 +186,44 @@ msgstr "No Expiry"
 #: .\content\templates\portfolio\home.html:391
 msgid "تایید گواهینامه"
 msgstr "Verify Certificate"
+
+#: .\content\templates\portfolio\home.html:413
+msgid "برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات زیر با من در تماس باشید."
+msgstr "For research collaboration, scientific questions, or any other matter, reach out via the form or the details below."
+
+
+#: .\content\templates\portfolio\home.html:462
+msgid "نام"
+msgstr "Name"
+
+#: .\content\templates\portfolio\home.html:463
+msgid "نام شما"
+msgstr "Your name"
+
+#: .\content\templates\portfolio\home.html:466
+msgid "ایمیل"
+msgstr "Email"
+
+#: .\content\templates\portfolio\home.html:471
+msgid "موضوع"
+msgstr "Subject"
+
+#: .\content\templates\portfolio\home.html:472
+msgid "موضوع پیام"
+msgstr "Message subject"
+
+#: .\content\templates\portfolio\home.html:475
+msgid "پیام"
+msgstr "Message"
+
+#: .\content\templates\portfolio\home.html:476
+msgid "متن پیام خود را بنویسید..."
+msgstr "Write your message..."
+
+#: .\content\templates\portfolio\home.html:481
+msgid "ارسال پیام"
+msgstr "Send Message"
+
+#: .\content\templates\portfolio\home.html:487
+msgid "پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد."
+msgstr "Your message was sent successfully. I will respond soon."

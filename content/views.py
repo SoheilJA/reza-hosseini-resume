@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
 from .models import (
     SiteSettings,
     SocialLink,
@@ -11,11 +12,23 @@ from .models import (
     Skill,
     Certificate,
 )
+from .forms import ContactForm
 
 
 def home(request):
+    site = SiteSettings.objects.first()
+
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "sent")
+            return redirect(f"{request.path}#contact")
+    else:
+        form = ContactForm()
+
     context = {
-        "site": SiteSettings.objects.first(),
+        "site": site,
         "social_links": SocialLink.objects.all(),
         "research_interests": ResearchInterest.objects.all(),
         "education_list": Education.objects.all(),
@@ -26,5 +39,6 @@ def home(request):
         "technique_skills": Skill.objects.filter(category="technique"),
         "language_skills": Skill.objects.filter(category="language"),
         "certificates": Certificate.objects.all(),
+        "contact_form": form,
     }
     return render(request, "portfolio/home.html", context)
