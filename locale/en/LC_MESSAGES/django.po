@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-19 07:35+0330\n"
+"POT-Creation-Date: 2026-08-25 00:16+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\content\templates\_publication_card.html:5
+#: .\content\templates\portfolio\home.html:223
+msgid "مقالات و انتشارات"
+msgstr "Publications"
+
+#: .\content\templates\_publication_card.html:24
+msgid "منتشر شده"
+msgstr "Published"
+
+#: .\content\templates\_publication_card.html:29
+msgid "مرحله داوری"
+msgstr "Under Review"
+
+#: .\content\templates\_publication_card.html:34
+msgid "پذیرفته شده"
+msgstr "Accepted"
 
 #: .\content\templates\base.html:25
 msgid "درباره"
@@ -74,7 +91,7 @@ msgstr "Menu"
 msgid "بستن منو"
 msgstr "Close menu"
 
-#: .\content\templates\base.html:73 .\content\templates\portfolio\home.html:61
+#: .\content\templates\base.html:73 .\content\templates\portfolio\home.html:59
 msgid "درباره من"
 msgstr "About me"
 
@@ -90,8 +107,8 @@ msgstr "Work Experience"
 msgid "پروژه‌های در حال انجام"
 msgstr "Ongoing Projects"
 
-#: .\content\templates\base.html:81 .\content\templates\portfolio\home.html:36
-#: .\content\templates\portfolio\home.html:408
+#: .\content\templates\base.html:81 .\content\templates\portfolio\home.html:32
+#: .\content\templates\portfolio\home.html:383
 msgid "تماس با من"
 msgstr "Contact Me"
 
@@ -99,35 +116,35 @@ msgstr "Contact Me"
 msgid "دانلود رزومه PDF"
 msgstr "Download Resume PDF"
 
-#: .\content\templates\portfolio\home.html:15
+#: .\content\templates\portfolio\home.html:17
 msgid "پژوهشگر فعال"
 msgstr "Active Researcher"
 
-#: .\content\templates\portfolio\home.html:31
+#: .\content\templates\portfolio\home.html:27
 msgid "دانلود رزومه"
 msgstr "Download Resume"
 
-#: .\content\templates\portfolio\home.html:62
+#: .\content\templates\portfolio\home.html:60
 msgid "پژوهشگر باکتری‌ شناسی"
 msgstr "Bacteriology Researcher"
 
-#: .\content\templates\portfolio\home.html:76
+#: .\content\templates\portfolio\home.html:72
 msgid "حوزه‌های پژوهشی"
 msgstr "Research Interests"
 
-#: .\content\templates\portfolio\home.html:96
+#: .\content\templates\portfolio\home.html:94
 msgid "سوابق تحصیلی"
 msgstr "Education"
 
-#: .\content\templates\portfolio\home.html:117
+#: .\content\templates\portfolio\home.html:115
 msgid "معدل"
 msgstr "GPA"
 
-#: .\content\templates\portfolio\home.html:122
+#: .\content\templates\portfolio\home.html:120
 msgid "عنوان پایان‌ نامه"
 msgstr "Thesis Title"
 
-#: .\content\templates\portfolio\home.html:127
+#: .\content\templates\portfolio\home.html:125
 msgid "استاد راهنما"
 msgstr "Supervisor"
 
@@ -135,95 +152,95 @@ msgstr "Supervisor"
 msgid "دوره ها و کارگاه ها"
 msgstr "Courses & Workshops"
 
-#: .\content\templates\portfolio\home.html:186
-msgid "تجربیات پژوهشی و کاری"
-msgstr "Research & Work Experience"
+#: .\content\templates\portfolio\home.html:184
+msgid "تجربیات و کاری"
+msgstr "Work Experience"
 
-#: .\content\templates\portfolio\home.html:225
-msgid "مقالات و انتشارات"
-msgstr "Publications"
+#: .\content\templates\portfolio\home.html:227
+msgid "مقالات مجله"
+msgstr "Journal Articles"
 
-#: .\content\templates\portfolio\home.html:244
-msgid "منتشر شده"
-msgstr "Published"
+#: .\content\templates\portfolio\home.html:228
+msgid "مقالات کنگره"
+msgstr "Conference Papers"
 
-#: .\content\templates\portfolio\home.html:249
-msgid "مرحله داوری"
-msgstr "Under Review"
+#: .\content\templates\portfolio\home.html:236
+#: .\content\templates\portfolio\home.html:246
+msgid "موردی ثبت نشده است."
+msgstr "Nothing added yet."
 
-#: .\content\templates\portfolio\home.html:254
-msgid "پذیرفته شده"
-msgstr "Accepted"
-
-#: .\content\templates\portfolio\home.html:290
+#: .\content\templates\portfolio\home.html:259
 msgid "پروژه های در حال انجام"
 msgstr "Ongoing Projects"
 
-#: .\content\templates\portfolio\home.html:324
+#: .\content\templates\portfolio\home.html:289
 msgid "مهارت ها و تکنیک های آزمایشگاهی"
 msgstr "Skills & Laboratory Techniques"
 
-#: .\content\templates\portfolio\home.html:332
+#: .\content\templates\portfolio\home.html:297
 msgid "تکنیک ها و مهارت های آزمایشگاهی"
 msgstr "Laboratory Techniques & Skills"
 
-#: .\content\templates\portfolio\home.html:348
+#: .\content\templates\portfolio\home.html:315
 msgid "زبان خارجی"
 msgstr "Foreign Language"
 
-#: .\content\templates\portfolio\home.html:371
+#: .\content\templates\portfolio\home.html:338
 msgid "گواهینامه ها و افتخارات"
 msgstr "Certificates & Awards"
 
-#: .\content\templates\portfolio\home.html:384
+#: .\content\templates\portfolio\home.html:354
 msgid "سریال"
 msgstr "Serial"
 
-#: .\content\templates\portfolio\home.html:386
+#: .\content\templates\portfolio\home.html:360
 msgid "بدون انقضا"
 msgstr "No Expiry"
 
-#: .\content\templates\portfolio\home.html:391
+#: .\content\templates\portfolio\home.html:366
 msgid "تایید گواهینامه"
 msgstr "Verify Certificate"
 
-#: .\content\templates\portfolio\home.html:413
-msgid "برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات زیر با من در تماس باشید."
-msgstr "For research collaboration, scientific questions, or any other matter, reach out via the form or the details below."
+#: .\content\templates\portfolio\home.html:388
+msgid ""
+"برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات "
+"زیر با من در تماس باشید."
+msgstr ""
+"For research collaboration, scientific questions, or any other matter, reach "
+"out via the form or the details below."
 
-
-#: .\content\templates\portfolio\home.html:462
+#: .\content\templates\portfolio\home.html:439
 msgid "نام"
 msgstr "Name"
 
-#: .\content\templates\portfolio\home.html:463
+#: .\content\templates\portfolio\home.html:440
 msgid "نام شما"
 msgstr "Your name"
 
-#: .\content\templates\portfolio\home.html:466
+#: .\content\templates\portfolio\home.html:443
 msgid "ایمیل"
 msgstr "Email"
 
-#: .\content\templates\portfolio\home.html:471
+#: .\content\templates\portfolio\home.html:448
 msgid "موضوع"
 msgstr "Subject"
 
-#: .\content\templates\portfolio\home.html:472
+#: .\content\templates\portfolio\home.html:449
 msgid "موضوع پیام"
 msgstr "Message subject"
 
-#: .\content\templates\portfolio\home.html:475
+#: .\content\templates\portfolio\home.html:452
 msgid "پیام"
 msgstr "Message"
 
-#: .\content\templates\portfolio\home.html:476
+#: .\content\templates\portfolio\home.html:453
 msgid "متن پیام خود را بنویسید..."
 msgstr "Write your message..."
 
-#: .\content\templates\portfolio\home.html:481
+#: .\content\templates\portfolio\home.html:458
 msgid "ارسال پیام"
 msgstr "Send Message"
 
-#: .\content\templates\portfolio\home.html:487
+#: .\content\templates\portfolio\home.html:465
 msgid "پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد."
 msgstr "Your message was sent successfully. I will respond soon."

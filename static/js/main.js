@@ -36,3 +36,19 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 // Render Lucide icons
 lucide.createIcons();
+
+// Publications tabs
+document.querySelectorAll('.pub-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.pub-tab-btn').forEach(b => {
+            b.classList.remove('border-lab-500', 'text-lab-600', 'dark:text-lab-400');
+            b.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        });
+        btn.classList.add('border-lab-500', 'text-lab-600', 'dark:text-lab-400');
+        btn.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+
+        const target = btn.dataset.pubTab;
+        document.querySelectorAll('.pub-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`pub-panel-${target}`).classList.remove('hidden');
+    });
+});

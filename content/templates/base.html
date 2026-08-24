@@ -41,7 +41,7 @@
                         <span class="text-slate-300">/</span>
                         <button type="submit" name="language" value="en" class="px-2 py-1 text-xs font-medium transition-colors cursor-pointer  {% if LANGUAGE_CODE == 'en' %}text-lab-600 dark:text-lab-400{% else %}text-slate-400 hover:text-lab-600 dark:hover:text-lab-400{% endif %}">EN</button>                    </form>
 
-                    <button id="darkToggle" aria-label="{% trans 'تغییر تم روشن/تاریک' %}" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <button id="darkToggle" aria-label="{% trans 'تغییر تم روشن/تاریک' %}" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer ">
                         <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     </button>

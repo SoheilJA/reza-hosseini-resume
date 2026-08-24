@@ -34,7 +34,10 @@ def home(request):
         "education_list": Education.objects.all(),
         "courses": Course.objects.all(),
         "experience_list": Experience.objects.all(),
-        "publications": Publication.objects.all(),
+        "journal_publications": Publication.objects.filter(publication_type="journal"),
+        "conference_publications": Publication.objects.filter(
+            publication_type="conference"
+        ),
         "projects": Project.objects.all(),
         "technique_skills": Skill.objects.filter(category="technique"),
         "language_skills": Skill.objects.filter(category="language"),

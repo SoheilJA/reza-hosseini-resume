@@ -48,7 +48,7 @@ class ExperienceAdmin(TranslationAdmin):
 
 @admin.register(Publication)
 class PublicationAdmin(TranslationAdmin):
-    list_display = ("title", "venu", "status", "order")
+    list_display = ("title", "publication_type", "venu", "status", "order")
     list_editable = ("order",)
     list_filter = ("status",)
 
