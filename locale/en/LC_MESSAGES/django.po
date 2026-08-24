@@ -153,7 +153,7 @@ msgid "دوره ها و کارگاه ها"
 msgstr "Courses & Workshops"
 
 #: .\content\templates\portfolio\home.html:184
-msgid "تجربیات و کاری"
+msgid "تجربیات کاری"
 msgstr "Work Experience"
 
 #: .\content\templates\portfolio\home.html:227

@@ -167,7 +167,6 @@ class Publication(models.Model):
         verbose_name="لینک مقاله",
         help_text="لینک صفحه ای که مقاله در اون منتشر شده",
     )
-    pdf_url = models.URLField(blank=True, verbose_name="لینک فایل PDF")
     order = models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش")
 
     class Meta:
