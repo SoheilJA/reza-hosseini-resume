@@ -73,10 +73,9 @@ class CertificateAdmin(TranslationAdmin):
 
 
 @admin.register(SocialLink)
-class SocialLinkAdmin(admin.ModelAdmin):
-    list_display = ("platform_name", "icon_name", "url", "order")
+class SocialLinkAdmin(TranslationAdmin):
+    list_display = ("platform_name", "url", "order")
     list_editable = ("order",)
-
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):

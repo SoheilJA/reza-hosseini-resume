@@ -9,6 +9,7 @@ from .models import (
     Project,
     Skill,
     Certificate,
+    SocialLink,
 )
 
 
@@ -46,7 +47,7 @@ class ExperienceTranslationOptions(TranslationOptions):
 
 @register(Publication)
 class PublicationTranslationOptions(TranslationOptions):
-    fields = ("date_text", "role")  # title و venue عمداً ترجمه نمی‌شن (اسم علمی ثابت)
+    fields = ("date_text", "role", "venu")  # title عمداً ترجمه نمی‌شه (اسم علمی ثابت)
 
 
 @register(Project)
@@ -62,3 +63,8 @@ class SkillTranslationOptions(TranslationOptions):
 @register(Certificate)
 class CertificateTranslationOptions(TranslationOptions):
     fields = ("title", "issuer", "date_text")
+
+
+@register(SocialLink)
+class SocialLinkTranslationOptions(TranslationOptions):
+    fields = ("platform_name",)

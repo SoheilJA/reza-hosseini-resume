@@ -35,11 +35,6 @@ class SocialLink(models.Model):
         verbose_name="نام شبکه اجتماعی",
         help_text="مثلا: LinkedIn, Telegram, WhatsApp",
     )
-    icon_name = models.CharField(
-        max_length=50,
-        verbose_name="نام آیکون",
-        help_text="اسم آیکون از Lucide (لیست: lucide.dev/icons) — مثلا: linkedin, send, phone, book-open, graduation-cap",
-    )
     url = models.URLField(verbose_name="لینک")
     order = models.PositiveIntegerField(default=0, verbose_name="ترتیب نمایش")
 
@@ -148,6 +143,7 @@ class Publication(models.Model):
     title = models.TextField(verbose_name="عنوان مقاله")
     venu = models.CharField(
         max_length=250,
+        blank=True,
         verbose_name="محل انتشار",
         help_text="نام مجله یا جایی که مقاله رو منتشر کرده",
     )

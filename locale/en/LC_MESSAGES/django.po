@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 00:16+0330\n"
+"POT-Creation-Date: 2026-08-26 08:05+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,23 +17,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#: .\content\templates\_publication_card.html:5
-#: .\content\templates\portfolio\home.html:223
-msgid "مقالات و انتشارات"
-msgstr "Publications"
-
-#: .\content\templates\_publication_card.html:24
-msgid "منتشر شده"
-msgstr "Published"
-
-#: .\content\templates\_publication_card.html:29
-msgid "مرحله داوری"
-msgstr "Under Review"
-
-#: .\content\templates\_publication_card.html:34
-msgid "پذیرفته شده"
-msgstr "Accepted"
 
 #: .\content\templates\base.html:25
 msgid "درباره"
@@ -116,6 +99,22 @@ msgstr "Contact Me"
 msgid "دانلود رزومه PDF"
 msgstr "Download Resume PDF"
 
+#: .\content\templates\portfolio\_publication_card.html:20
+msgid "منتشر شده"
+msgstr "Published"
+
+#: .\content\templates\portfolio\_publication_card.html:25
+msgid "مرحله داوری"
+msgstr "Under Review"
+
+#: .\content\templates\portfolio\_publication_card.html:30
+msgid "پذیرفته شده"
+msgstr "Accepted"
+
+#: .\content\templates\portfolio\_publication_card.html:45
+msgid "مشاهده"
+msgstr "View"
+
 #: .\content\templates\portfolio\home.html:17
 msgid "پژوهشگر فعال"
 msgstr "Active Researcher"
@@ -155,6 +154,10 @@ msgstr "Courses & Workshops"
 #: .\content\templates\portfolio\home.html:184
 msgid "تجربیات کاری"
 msgstr "Work Experience"
+
+#: .\content\templates\portfolio\home.html:223
+msgid "مقالات و انتشارات"
+msgstr "Publications"
 
 #: .\content\templates\portfolio\home.html:227
 msgid "مقالات مجله"
