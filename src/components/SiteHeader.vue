@@ -67,7 +67,7 @@ function toggleTheme() {
             v-if="site.cvFile"
             :href="site.cvFile"
             download
-            class="hidden items-center gap-1.5 rounded-lg bg-lab-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-lab-600 sm:inline-flex dark:bg-lab-400 dark:text-slate-900 dark:hover:bg-lab-500"
+            class="hidden items-center gap-1.5 rounded-lg bg-lab-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-lab-700 sm:inline-flex dark:bg-lab-400 dark:text-slate-900 dark:hover:bg-lab-700"
           >
             <Download class="h-3.5 w-3.5" />
             <span>{{ t('header.resumePdf') }}</span>
@@ -99,7 +99,7 @@ function toggleTheme() {
                 <a
                   :href="site.cvFile"
                   download
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-lab-500 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-lab-600"
+                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-lab-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-lab-700"
                 >
                   <Download class="h-4 w-4" />
                   {{ t('menu.downloadResume') }}

@@ -318,5 +318,21 @@
             "fa": "پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد.",
             "en": "Your message was sent successfully. I will respond soon."
         }
-    }
+    },
+    "researchInterests": [
+        {
+            "id": 1,
+            "title": {
+                "fa": "حوزه‌ی پژوهشی اول",
+                "en": "First research interest"
+            }
+        },
+        {
+            "id": 2,
+            "title": {
+                "fa": "حوزه‌ی پژوهشی دوم",
+                "en": "Second research interest"
+            }
+        }
+    ]
 }
