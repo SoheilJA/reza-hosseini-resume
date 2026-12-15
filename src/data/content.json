@@ -1,0 +1,322 @@
+{
+    "site": {
+        "fullName": {
+            "fa": "نام و نام خانوادگی",
+            "en": "Full Name"
+        },
+        "degreeTitle": {
+            "fa": "عنوان تحصیلی یا شغلی",
+            "en": "Degree or job title"
+        },
+        "tagline": {
+            "fa": "یک جمله‌ی کوتاه درباره‌ی شما",
+            "en": "A short line about you"
+        },
+        "bio": {
+            "fa": "متن بیوگرافی",
+            "en": "Biography text"
+        },
+        "email": "email@example.com",
+        "phone": "",
+        "location": {
+            "fa": "",
+            "en": ""
+        },
+        "footerCopyright": {
+            "fa": "",
+            "en": ""
+        },
+        "profileImage": null,
+        "cvFile": null
+    },
+    "ui": {
+        "header.toggleTheme": {
+            "fa": "تغییر تم روشن/تاریک",
+            "en": "Toggle light/dark theme"
+        },
+        "header.resumePdf": {
+            "fa": "رزومه PDF",
+            "en": "Resume PDF"
+        },
+        "header.openMenu": {
+            "fa": "باز کردن منو",
+            "en": "Open menu"
+        },
+        "menu.title": {
+            "fa": "منو",
+            "en": "Menu"
+        },
+        "menu.close": {
+            "fa": "بستن منو",
+            "en": "Close menu"
+        },
+        "menu.downloadResume": {
+            "fa": "دانلود رزومه PDF",
+            "en": "Download Resume PDF"
+        },
+        "nav.about": {
+            "fa": "درباره",
+            "en": "About me"
+        },
+        "nav.education": {
+            "fa": "تحصیلات",
+            "en": "Education"
+        },
+        "nav.courses": {
+            "fa": "دوره‌ها",
+            "en": "Courses"
+        },
+        "nav.experience": {
+            "fa": "تجربه",
+            "en": "Experience"
+        },
+        "nav.publications": {
+            "fa": "مقالات",
+            "en": "Publications"
+        },
+        "nav.projects": {
+            "fa": "پروژه‌ها",
+            "en": "Projects"
+        },
+        "nav.skills": {
+            "fa": "مهارت‌ها",
+            "en": "Skills"
+        },
+        "nav.certificates": {
+            "fa": "گواهینامه‌ها",
+            "en": "Certificates"
+        },
+        "nav.contact": {
+            "fa": "تماس",
+            "en": "Contact"
+        },
+        "menu.about": {
+            "fa": "درباره من",
+            "en": "About me"
+        },
+        "menu.education": {
+            "fa": "تحصیلات",
+            "en": "Education"
+        },
+        "menu.courses": {
+            "fa": "دوره‌ها و کارگاه‌ها",
+            "en": "Courses & Workshops"
+        },
+        "menu.experience": {
+            "fa": "تجربه کاری",
+            "en": "Work Experience"
+        },
+        "menu.publications": {
+            "fa": "مقالات",
+            "en": "Publications"
+        },
+        "menu.projects": {
+            "fa": "پروژه‌های در حال انجام",
+            "en": "Ongoing Projects"
+        },
+        "menu.skills": {
+            "fa": "مهارت‌ها",
+            "en": "Skills"
+        },
+        "menu.certificates": {
+            "fa": "گواهینامه‌ها",
+            "en": "Certificates"
+        },
+        "menu.contact": {
+            "fa": "تماس با من",
+            "en": "Contact Me"
+        },
+        "hero.badge": {
+            "fa": "پژوهشگر فعال",
+            "en": "Active Researcher"
+        },
+        "hero.download": {
+            "fa": "دانلود رزومه",
+            "en": "Download Resume"
+        },
+        "hero.contact": {
+            "fa": "تماس با من",
+            "en": "Contact Me"
+        },
+        "about.eyebrow": {
+            "fa": "درباره من",
+            "en": "About me"
+        },
+        "about.title": {
+            "fa": "پژوهشگر باکتری‌شناسی",
+            "en": "Bacteriology Researcher"
+        },
+        "about.interests": {
+            "fa": "حوزه‌های پژوهشی",
+            "en": "Research Interests"
+        },
+        "education.eyebrow": {
+            "fa": "Education",
+            "en": "Education"
+        },
+        "education.title": {
+            "fa": "سوابق تحصیلی",
+            "en": "Education"
+        },
+        "education.gpa": {
+            "fa": "معدل",
+            "en": "GPA"
+        },
+        "education.thesis": {
+            "fa": "عنوان پایان‌نامه",
+            "en": "Thesis Title"
+        },
+        "education.supervisor": {
+            "fa": "استاد راهنما",
+            "en": "Supervisor"
+        },
+        "courses.eyebrow": {
+            "fa": "Courses & Workshops",
+            "en": "Courses & Workshops"
+        },
+        "courses.title": {
+            "fa": "دوره‌ها و کارگاه‌ها",
+            "en": "Courses & Workshops"
+        },
+        "experience.eyebrow": {
+            "fa": "Experience",
+            "en": "Experience"
+        },
+        "experience.title": {
+            "fa": "تجربیات کاری",
+            "en": "Work Experience"
+        },
+        "publications.eyebrow": {
+            "fa": "Publications",
+            "en": "Publications"
+        },
+        "publications.title": {
+            "fa": "مقالات و انتشارات",
+            "en": "Publications"
+        },
+        "publications.tabJournal": {
+            "fa": "مقالات مجله",
+            "en": "Journal Articles"
+        },
+        "publications.tabConference": {
+            "fa": "مقالات کنگره",
+            "en": "Conference Papers"
+        },
+        "publications.empty": {
+            "fa": "موردی ثبت نشده است.",
+            "en": "Nothing added yet."
+        },
+        "publications.view": {
+            "fa": "مشاهده",
+            "en": "View"
+        },
+        "status.published": {
+            "fa": "منتشر شده",
+            "en": "Published"
+        },
+        "status.under_review": {
+            "fa": "مرحله داوری",
+            "en": "Under Review"
+        },
+        "status.accepted": {
+            "fa": "پذیرفته شده",
+            "en": "Accepted"
+        },
+        "projects.eyebrow": {
+            "fa": "Ongoing Projects",
+            "en": "Ongoing Projects"
+        },
+        "projects.title": {
+            "fa": "پروژه‌های در حال انجام",
+            "en": "Ongoing Projects"
+        },
+        "skills.eyebrow": {
+            "fa": "Skills",
+            "en": "Skills"
+        },
+        "skills.title": {
+            "fa": "مهارت‌ها و تکنیک‌های آزمایشگاهی",
+            "en": "Skills & Laboratory Techniques"
+        },
+        "skills.techniques": {
+            "fa": "تکنیک‌ها و مهارت‌های آزمایشگاهی",
+            "en": "Laboratory Techniques & Skills"
+        },
+        "skills.languages": {
+            "fa": "زبان خارجی",
+            "en": "Foreign Language"
+        },
+        "certificates.eyebrow": {
+            "fa": "Certificates & Awards",
+            "en": "Certificates & Awards"
+        },
+        "certificates.title": {
+            "fa": "گواهینامه‌ها و افتخارات",
+            "en": "Certificates & Awards"
+        },
+        "certificates.serial": {
+            "fa": "سریال",
+            "en": "Serial"
+        },
+        "certificates.noExpiry": {
+            "fa": "بدون انقضا",
+            "en": "No Expiry"
+        },
+        "certificates.verify": {
+            "fa": "تایید گواهینامه",
+            "en": "Verify Certificate"
+        },
+        "contact.eyebrow": {
+            "fa": "Contact",
+            "en": "Contact"
+        },
+        "contact.title": {
+            "fa": "تماس با من",
+            "en": "Contact Me"
+        },
+        "contact.intro": {
+            "fa": "برای همکاری پژوهشی، سوالات علمی یا هر موضوع دیگری، از طریق فرم یا اطلاعات زیر با من در تماس باشید.",
+            "en": "For research collaboration, scientific questions, or any other matter, reach out via the form or the details below."
+        },
+        "form.name": {
+            "fa": "نام",
+            "en": "Name"
+        },
+        "form.namePlaceholder": {
+            "fa": "نام شما",
+            "en": "Your name"
+        },
+        "form.email": {
+            "fa": "ایمیل",
+            "en": "Email"
+        },
+        "form.emailPlaceholder": {
+            "fa": "email@example.com",
+            "en": "email@example.com"
+        },
+        "form.subject": {
+            "fa": "موضوع",
+            "en": "Subject"
+        },
+        "form.subjectPlaceholder": {
+            "fa": "موضوع پیام",
+            "en": "Message subject"
+        },
+        "form.message": {
+            "fa": "پیام",
+            "en": "Message"
+        },
+        "form.messagePlaceholder": {
+            "fa": "متن پیام خود را بنویسید...",
+            "en": "Write your message..."
+        },
+        "form.submit": {
+            "fa": "ارسال پیام",
+            "en": "Send Message"
+        },
+        "form.success": {
+            "fa": "پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد.",
+            "en": "Your message was sent successfully. I will respond soon."
+        }
+    }
+}

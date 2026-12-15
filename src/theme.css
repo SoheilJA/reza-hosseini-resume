@@ -1,0 +1,96 @@
+@theme {
+  --color-cream: #faf9f6;
+
+  --color-lab-50: #f0faf7;
+  --color-lab-100: #d1f0e4;
+  --color-lab-200: #a3e0cb;
+  --color-lab-300: #6bc9a8;
+  --color-lab-400: #3aad86;
+  --color-lab-500: #1a8a7a;
+  --color-lab-600: #15705f;
+  --color-lab-700: #125a4e;
+  --color-lab-800: #0f4740;
+  --color-lab-900: #0a322c;
+
+  --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-vazir: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+  --font-lora: "Lora Variable", Georgia, serif;
+}
+
+/* رنگ‌های shadcn را با پالت خودمان هماهنگ می‌کنیم */
+:root {
+  --background: #faf9f6;
+  --foreground: #1e293b;
+  --primary: #1a8a7a;
+  --primary-foreground: #ffffff;
+  --ring: #1a8a7a;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --primary: #3aad86;
+  --primary-foreground: #0f172a;
+  --ring: #3aad86;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%231a8a7a' fill-opacity='0.04'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%233aad86' fill-opacity='0.06'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a8a7a;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3aad86;
+}
+
+/* خط زمانی (با ویژگی‌های منطقی، هم برای RTL هم LTR) */
+.timeline-line {
+  position: absolute;
+  inset-inline-start: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #1a8a7a, #d1f0e4);
+}
+.dark .timeline-line {
+  background: linear-gradient(to bottom, #3aad86, #125a4e);
+}
+.timeline-dot {
+  position: absolute;
+  inset-inline-start: 9px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1a8a7a;
+  border: 3px solid #faf9f6;
+  z-index: 1;
+}
+.dark .timeline-dot {
+  background: #3aad86;
+  border-color: #0f172a;
+}
