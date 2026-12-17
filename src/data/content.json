@@ -409,5 +409,85 @@
                 "en": "Skill one, Skill two"
             }
         }
+    ],
+    "experience": [
+        {
+            "id": 1,
+            "title": {
+                "fa": "عنوان شغلی",
+                "en": "Job title"
+            },
+            "organization": {
+                "fa": "نام سازمان",
+                "en": "Organization name"
+            },
+            "periodText": {
+                "fa": "۱۴۰۰ - ۱۴۰۲",
+                "en": "2021 - 2023"
+            },
+            "description": {
+                "fa": "توضیح کوتاه درباره‌ی مسئولیت‌ها",
+                "en": "A short description of responsibilities"
+            }
+        }
+    ],
+    "publications": [
+        {
+            "id": 1,
+            "type": "journal",
+            "title": "Sample journal article title",
+            "venue": {
+                "fa": "نام مجله",
+                "en": "Journal Name"
+            },
+            "dateText": {
+                "fa": "۱۴۰۲",
+                "en": "2023"
+            },
+            "status": "published",
+            "role": {
+                "fa": "نویسنده‌ی اول",
+                "en": "First author"
+            },
+            "url": "https://example.com"
+        },
+        {
+            "id": 2,
+            "type": "journal",
+            "title": "عنوان یک مقاله‌ی فارسی",
+            "venue": {
+                "fa": "",
+                "en": ""
+            },
+            "dateText": {
+                "fa": "",
+                "en": ""
+            },
+            "status": "under_review",
+            "role": {
+                "fa": "",
+                "en": ""
+            },
+            "url": ""
+        },
+        {
+            "id": 3,
+            "type": "conference",
+            "title": "Sample conference paper",
+            "venue": {
+                "fa": "نام کنگره",
+                "en": "Conference Name"
+            },
+            "dateText": {
+                "fa": "۱۴۰۱",
+                "en": "2022"
+            },
+            "status": "accepted",
+            "role": {
+                "fa": "",
+                "en": ""
+            },
+            "url": ""
+        }
     ]
 }
