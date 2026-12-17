@@ -1,6 +1,6 @@
 <script setup>
 import { Microscope } from 'lucide-vue-next'
-import SectionHeading from '@/components/sections/SectionHeading.vue'
+import SectionHeading from '@/components/SectionHeading.vue'
 import { useI18n } from '@/lib/i18n'
 
 const { tr, t, content } = useI18n()

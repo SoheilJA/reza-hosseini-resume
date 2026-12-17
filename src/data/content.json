@@ -334,5 +334,80 @@
                 "en": "Second research interest"
             }
         }
+    ],
+    "education": [
+        {
+            "id": 1,
+            "degreeTitle": {
+                "fa": "کارشناسی ارشد",
+                "en": "Master's Degree"
+            },
+            "university": {
+                "fa": "نام دانشگاه",
+                "en": "University Name"
+            },
+            "periodText": {
+                "fa": "۱۳۹۸ - ۱۴۰۰",
+                "en": "2019 - 2021"
+            },
+            "gpa": "18.5",
+            "thesisTitle": {
+                "fa": "عنوان پایان‌نامه",
+                "en": "Thesis title"
+            },
+            "supervisor": {
+                "fa": "دکتر نمونه",
+                "en": "Dr. Sample"
+            }
+        },
+        {
+            "id": 2,
+            "degreeTitle": {
+                "fa": "کارشناسی",
+                "en": "Bachelor's Degree"
+            },
+            "university": {
+                "fa": "نام دانشگاه",
+                "en": "University Name"
+            },
+            "periodText": {
+                "fa": "۱۳۹۴ - ۱۳۹۸",
+                "en": "2015 - 2019"
+            },
+            "gpa": "",
+            "thesisTitle": {
+                "fa": "",
+                "en": ""
+            },
+            "supervisor": {
+                "fa": "",
+                "en": ""
+            }
+        }
+    ],
+    "courses": [
+        {
+            "id": 1,
+            "title": {
+                "fa": "عنوان دوره",
+                "en": "Course title"
+            },
+            "organization": {
+                "fa": "برگزارکننده",
+                "en": "Organizer"
+            },
+            "periodText": {
+                "fa": "۱۴۰۱",
+                "en": "2022"
+            },
+            "description": {
+                "fa": "توضیح کوتاه درباره‌ی دوره",
+                "en": "A short description of the course"
+            },
+            "tags": {
+                "fa": "مهارت اول، مهارت دوم",
+                "en": "Skill one, Skill two"
+            }
+        }
     ]
 }
