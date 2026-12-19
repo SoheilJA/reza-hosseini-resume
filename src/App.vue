@@ -2,6 +2,7 @@
 import { watchEffect } from 'vue'
 import { RouterView } from 'vue-router'
 import SiteHeader from '@/components/SiteHeader.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 import { useI18n } from '@/lib/i18n'
 
 const { lang, dir, tr, content } = useI18n()
@@ -19,4 +20,5 @@ watchEffect(() => {
   <main>
     <RouterView />
   </main>
+  <SiteFooter />
 </template>

@@ -317,6 +317,22 @@
         "form.success": {
             "fa": "پیام شما با موفقیت ارسال شد. به زودی پاسخ خواهم داد.",
             "en": "Your message was sent successfully. I will respond soon."
+        },
+        "form.sending": {
+            "fa": "در حال ارسال...",
+            "en": "Sending..."
+        },
+        "form.error": {
+            "fa": "ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.",
+            "en": "Could not send your message. Please try again."
+        },
+        "form.required": {
+            "fa": "این فیلد الزامی است.",
+            "en": "This field is required."
+        },
+        "form.invalidEmail": {
+            "fa": "ایمیل معتبر نیست.",
+            "en": "Please enter a valid email address."
         }
     },
     "researchInterests": [
@@ -573,5 +589,9 @@
             "verifyUrl": "https://example.com",
             "noExpiry": true
         }
-    ]
+    ],
+    "socialLinks": [
+  { "id": 1, "platformName": { "fa": "لینکدین", "en": "LinkedIn" }, "url": "https://linkedin.com" },
+  { "id": 2, "platformName": { "fa": "تلگرام", "en": "Telegram" }, "url": "https://t.me" }
+]
 }
