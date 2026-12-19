@@ -489,5 +489,89 @@
             },
             "url": ""
         }
+    ],
+    "projects": [
+        {
+            "id": 1,
+            "title": "Sample ongoing project title",
+            "statusLabel": {
+                "fa": "در حال انجام",
+                "en": "In progress"
+            },
+            "description": {
+                "fa": "توضیح کوتاه درباره‌ی پروژه",
+                "en": "A short description of the project"
+            }
+        },
+        {
+            "id": 2,
+            "title": "عنوان یک پروژه‌ی فارسی",
+            "statusLabel": {
+                "fa": "مراحل نهایی",
+                "en": "Final stages"
+            },
+            "description": {
+                "fa": "",
+                "en": ""
+            }
+        }
+    ],
+    "skills": [
+        {
+            "id": 1,
+            "category": "technique",
+            "name": {
+                "fa": "مهارت اول",
+                "en": "Skill one"
+            },
+            "level": {
+                "fa": "پیشرفته",
+                "en": "Advanced"
+            }
+        },
+        {
+            "id": 2,
+            "category": "technique",
+            "name": {
+                "fa": "مهارت دوم",
+                "en": "Skill two"
+            },
+            "level": {
+                "fa": "",
+                "en": ""
+            }
+        },
+        {
+            "id": 3,
+            "category": "language",
+            "name": {
+                "fa": "انگلیسی",
+                "en": "English"
+            },
+            "level": {
+                "fa": "متوسط",
+                "en": "Intermediate"
+            }
+        }
+    ],
+    "certificates": [
+        {
+            "id": 1,
+            "title": {
+                "fa": "عنوان گواهینامه",
+                "en": "Certificate title"
+            },
+            "issuer": {
+                "fa": "صادرکننده",
+                "en": "Issuer"
+            },
+            "serialNumber": "ABC-12345",
+            "dateText": {
+                "fa": "۱۴۰۲",
+                "en": "2023"
+            },
+            "verifyUrl": "https://example.com",
+            "noExpiry": true
+        }
     ]
 }
